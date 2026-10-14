@@ -17,6 +17,16 @@ function createAuth(config: NonNullable<ReturnType<typeof getGoogleAuthConfig>>)
       provider: getDatabaseConfig().provider,
       transaction: true,
     }),
+    user: {
+      additionalFields: {
+        role: {
+          type: "string",
+          required: false,
+          defaultValue: "USER",
+          input: false,
+        },
+      },
+    },
     socialProviders: {
       google: {
         clientId: config.clientId, clientSecret: config.clientSecret,
