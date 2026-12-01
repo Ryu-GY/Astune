@@ -9,13 +9,18 @@ export { requireSameOrigin } from "./request-security";
 export type RequestSession = { userId: string; email: string; role: "USER" | "ADMIN" };
 
 export async function getRequestSession(request: NextRequest): Promise<RequestSession | null> {
+  return getSessionFromHeaders(request.headers);
+}
+
+/** Resolves the signed-in user from request headers; the role always comes from the database. */
+export async function getSessionFromHeaders(headers: Headers): Promise<RequestSession | null> {
   let userId: string | undefined;
   if (googleAuthConfigured()) {
-    const session = await getAuth().api.getSession({ headers: request.headers });
+    const session = await getAuth().api.getSession({ headers });
     userId = session?.user.id;
   }
   if (!userId && developmentAuthEnabled()) {
-    userId = request.headers.get("x-user-id") || undefined;
+    userId = headers.get("x-user-id") || undefined;
   }
   if (!userId) return null;
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, email: true, role: true } });

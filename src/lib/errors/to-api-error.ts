@@ -18,5 +18,8 @@ export function toApiErrorResponse(error: unknown) {
   }
   const result = publicError(code, details);
   recordErrorCode(result.error.code);
-  return apiResponse({ success: false, error: result.error }, result.status);
+  const response = apiResponse({ success: false, error: result.error }, result.status);
+  const retryAfter = (details as { retryAfter?: unknown } | undefined)?.retryAfter;
+  if (result.status === 429 && Number.isInteger(retryAfter)) response.headers.set("Retry-After", String(retryAfter));
+  return response;
 }
