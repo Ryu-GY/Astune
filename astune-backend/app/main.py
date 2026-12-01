@@ -8,6 +8,7 @@ from app.core.config import get_settings
 from app.core.exception_handlers import register_exception_handlers
 from app.middlewares.request_id import RequestIdMiddleware
 from app.middlewares.internal_auth import InternalAuthMiddleware
+from app.middlewares.security import SecurityMiddleware
 from app.services.preview_service import get_astronomy_engine
 from app.services.location_service import get_location_resolver
 
@@ -43,14 +44,19 @@ def create_app() -> FastAPI:
     )
 
     app.add_middleware(InternalAuthMiddleware, api_key=settings.internal_api_key)
+    app.add_middleware(SecurityMiddleware)
     app.add_middleware(RequestIdMiddleware)
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=settings.cors_origins,
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
+    # Browsers never call this service directly (Next.js does, server to server). CORS only serves
+    # local tools, so it stays minimal: no cookies, only the methods and headers the API uses.
+    if settings.cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=settings.cors_origins,
+            allow_credentials=False,
+            allow_methods=["GET", "POST"],
+            allow_headers=["Content-Type", "X-Request-ID"],
+            expose_headers=["X-Request-ID"],
+        )
 
     register_exception_handlers(app)
     app.include_router(root_router)

@@ -4,6 +4,7 @@ import { Cormorant_Garamond, Noto_Serif_KR } from "next/font/google";
 import { SiteNavigation } from "@/components/SiteNavigation";
 import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
+import { connection } from "next/server";
 
 const editorial = Noto_Serif_KR({ weight: ["400", "500"], subsets: ["latin"], display: "swap", variable: "--font-editorial" });
 const display = Cormorant_Garamond({ weight: ["400", "500"], subsets: ["latin"], display: "swap", variable: "--font-display" });
@@ -22,9 +23,11 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false }
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
+  // Nonce-based CSP (src/proxy.ts) needs every page rendered per request; static HTML has no nonce.
+  await connection();
   return (
     <html lang="ko" className={`${editorial.variable} ${display.variable}`}>
       <body>
