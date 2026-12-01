@@ -1,0 +1,15 @@
+.git
+.audit-tmp
+.env*
+!.env.example
+.next*
+node_modules
+astune-backend
+*.db
+*.db-*
+*.astune-backup.json
+docs
+tests
+scripts/verify-postgres-transfer.ts
+compose*.yml
+Dockerfile*
