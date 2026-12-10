@@ -14,7 +14,7 @@ export const RECORDED_PORTRAITS_B: StarPortrait[] = [
     personality: ["autonomy", "자기 기준이 분명하고 쉽게 흔들리지 않습니다. 단호함이 때로 차갑게 비치는 편입니다."],
     love: ["steadiness", "현실적인 조건과 신뢰를 함께 따지는 사랑입니다. 갈등이 생기면 감정보다 해결책을 먼저 찾습니다."],
     career: ["precision", "평가하고 결정하는 자리에서 신뢰를 얻습니다. 어려운 선택 앞에서도 책임을 피하지 않습니다."],
-    money: ["precision", "냉정하게 따져 보고 손해 보는 선택을 피합니다. 감정적인 지출이 적은 편입니다."],
+    money: ["precision", "냉정하게 따져 보고 손해 보는 선택을 피합니다. 감정적인 지출이 적은 편입니다. 이런 습관은 시간이 지날수록 자기만의 원칙으로 자리 잡습니다."],
   } },
   { hipId: 79882, keywords: ["절제", "회복", "인내"], sections: {
     overview: ["care", "손끝으로 거친 것을 다스려 안정시키는 힘입니다. 혼란스러운 상황에서도 차분하게 제자리를 찾아 줍니다."],
@@ -110,7 +110,7 @@ export const RECORDED_PORTRAITS_B: StarPortrait[] = [
   { hipId: 106723, keywords: ["방어", "인내", "조직"], sections: {
     overview: ["steadiness", "진영을 세우고 지키는 조직력입니다. 흩어진 것을 모아 단단한 울타리로 만듭니다."],
     personality: ["steadiness", "체계적이고 참을성이 많습니다. 경계심이 있어 새로운 사람에게 마음을 여는 데 시간이 걸립니다."],
-    love: ["steadiness", "안정된 울타리를 함께 만드는 사랑을 원합니다. 한번 믿은 사람은 끝까지 지킵니다."],
+    love: ["steadiness", "안정된 울타리를 함께 만드는 사랑을 원합니다. 한번 믿은 사람은 끝까지 지킵니다. 그렇게 쌓인 믿음은 시간이 지날수록 더 단단해집니다."],
     career: ["precision", "조직을 정비하고 체계를 세우는 일에 강합니다. 위기에도 흔들리지 않는 구조를 만듭니다."],
     money: ["steadiness", "지키는 데 강한 재정 습관을 지녔습니다. 비상시를 대비한 준비를 늘 해 둡니다."],
   } },

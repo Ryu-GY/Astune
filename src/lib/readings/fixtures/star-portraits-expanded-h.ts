@@ -83,7 +83,7 @@ export const EXPANDED_PORTRAITS_H: StarPortrait[] = [
     overview: ["recognition", "사자의 머리처럼 위엄 있는 자존심입니다. 자신의 자리를 당당히 지키며 존재감을 드러냅니다."],
     personality: ["recognition", "자존심이 강하고 리더십이 있습니다. 인정받고 싶은 마음이 커질 때 마음이 쉽게 흔들립니다."],
     love: ["initiative", "열정적이고 당당하게 사랑합니다. 자존심 때문에 먼저 사과하기 어려워하는 때도 있습니다."],
-    career: ["recognition", "앞에 서서 이끄는 자리에서 빛납니다. 위엄 있는 태도가 사람들의 신뢰를 얻습니다."],
+    career: ["recognition", "앞에 서서 이끄는 자리에서 빛납니다. 위엄 있는 태도가 사람들의 신뢰를 얻습니다. 그렇게 쌓인 신뢰가 다음 기회로 이어집니다."],
     money: ["recognition", "품격 있는 것에 쓰는 돈을 아끼지 않습니다. 체면보다 실속을 함께 따지면 여유가 커집니다."],
   } },
   { hipId: 88635, keywords: ["예리함", "목표", "속도"], sections: {
