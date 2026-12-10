@@ -23,7 +23,7 @@
 .fortune { min-width: 0; }
 .topline { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 11px; padding: 10px 0 24px; border-bottom: 1px solid var(--border); }
 .sign { display: flex; align-items: center; gap: 25px; padding: 28px 0; }
-.glyph { border: 1px solid #b1a17e; border-radius: 50%; width: 100px; height: 100px; display: grid; place-items: center; flex-shrink: 0; font-family: "Segoe UI Symbol", serif; font-size: 48px; color: var(--gold); background: radial-gradient(circle, #e9e3d4, transparent 70%); }
+.glyph { overflow: hidden; border: 1px solid #b1a17e; border-radius: 50%; width: 100px; height: 100px; display: grid; place-items: center; flex-shrink: 0; font-family: "Segoe UI Symbol", serif; font-size: 48px; color: var(--gold); background: radial-gradient(circle, #e9e3d4, transparent 70%); }
 .sign h2 { font-family: var(--serif); font-size: 32px; font-weight: 400; letter-spacing: -.05em; margin: 7px 0; }
 .sign p { margin: 0; font-size: 12px; color: var(--muted); }
 .sign .eyebrow { font-size: 10px; }
@@ -61,3 +61,4 @@
   .overview h3 { font-size: 24px; }
   .disclaimer { line-height: 1.9; margin-top: 30px; }
 }
+.glyph img { width: 100%; height: 100%; object-fit: cover; }
