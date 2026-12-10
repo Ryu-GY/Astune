@@ -135,3 +135,21 @@ test("scores spread across a realistic range and differ between dimensions", asy
   for (const s of [...high, ...low]) assert(s.score >= 35 && s.score <= 99);
   assert(Math.max(...high.map(s => s.score)) - Math.min(...low.map(s => s.score)) >= 25);
 });
+
+test("scores follow each star's traditional planetary nature", async () => {
+  const { calculateScores } = await import("../src/lib/readings/scoring");
+  const at = (id: number, magnitude: number) => calculateScores({
+    selectedStar: { id, displayName: String(id), magnitude },
+    selectedConstellation: { code: "X", nameKo: "X" },
+    metrics: { altitudeDeg: 80, azimuthDeg: 0, zenithDistanceDeg: 10 },
+  }, []);
+  const by = (scores: { dimension: string; score: number }[], d: string) => scores.find(s => s.dimension === d)!.score;
+  const spica = at(65474, 0.98);      // Venus with a little Mars: love leads
+  assert.equal([...spica].sort((a, b) => b.score - a.score)[0].dimension, "love");
+  const aldebaran = at(21421, 0.87);  // Mars: drive high, love strained
+  assert(by(aldebaran, "career") > by(aldebaran, "love") + 20);
+  const achernar = at(7588, 0.45);    // Jupiter: wealth leads
+  assert.equal([...achernar].sort((a, b) => b.score - a.score)[0].dimension, "money");
+  const castor = at(36850, 1.58);     // Mercury: work leads
+  assert.equal([...castor].sort((a, b) => b.score - a.score)[0].dimension, "career");
+});
