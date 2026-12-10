@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
 export function StarFeature() {
   return <aside className="star-feature" aria-labelledby="example-star-title">
-    <div className="feature-topline"><span className="rule-label">리딩 예시</span><span>1995.05.05 · 15:00 · 서울</span></div>
+    <div className="feature-topline"><span className="rule-label">리딩 예시</span><span>1995.05.05 · 14:00 · 하얼빈</span></div>
     <div className="celestial-art">
       <span className="compass north" aria-hidden="true">N</span><span className="compass east" aria-hidden="true">E</span><span className="compass west" aria-hidden="true">W</span><span className="compass south" aria-hidden="true">S</span>
       <Image src="/images/celestial-atlas.png" alt="금빛 별이 빛나는 고전적인 마차부자리 삽화" width={1024} height={1024} sizes="(max-width: 700px) 260px, (max-width: 1100px) 38vw, 420px" loading="eager" />

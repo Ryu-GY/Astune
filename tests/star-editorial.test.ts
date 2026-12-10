@@ -25,10 +25,10 @@ const interpret = (astro: AstroResult, rules = DEFAULT_INTERPRETATION_RULES) =>
 
 test("expanded calculation catalog has exactly one complete individual portrait per star", () => {
   assert.equal(catalog.filter(s => s.magnitude <= 2).length, 49);
-  assert.equal(candidates.length, 93);
+  assert.equal(candidates.length, 177);
   const rules = DEFAULT_INTERPRETATION_RULES.filter(r => r.scopeType === "star");
-  assert.equal(rules.length, 93);
-  assert.equal(new Set(rules.map(r => r.starId)).size, 93);
+  assert.equal(rules.length, 177);
+  assert.equal(new Set(rules.map(r => r.starId)).size, 177);
   assert.deepEqual(rules.map(r => r.starId).sort((a, b) => a! - b!), candidates.map(s => s.hipId).sort((a, b) => a - b));
   assert(!DEFAULT_INTERPRETATION_RULES.some(r => r.scopeType === "constellation"));
 });
@@ -40,7 +40,7 @@ test("each star has substantive distinct explanations in all five sections, with
     assert.equal(result.sections.length, 5);
     for (const section of result.sections) {
       const label = `${star.hipId}/${section.type}`;
-      assert.equal(section.sourceRuleId, `ir_star_${star.hipId}_v4`, label);
+      assert.equal(section.sourceRuleId, `ir_star_${star.hipId}_v5`, label);
       assert.equal(section.sourceScope, "star", label);
       assert(section.content.length >= 400, label);
       assert.equal(section.content.split(/\n\s*\n/).length, 3, label);
@@ -114,7 +114,7 @@ test("readings follow each star's traditional planetary nature, like the scores"
     }
     checked++;
   }
-  assert.equal(checked, 88);
+  assert.equal(checked, 163);
   const alkaid = interpret(astronomy(67301)).sections.find(s => s.type === "love")!.content;
   assert.match(alkaid, /화성/);
 });
