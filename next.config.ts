@@ -23,7 +23,10 @@ const config: NextConfig = {
   distDir: process.env.ASTUNE_NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   // Share-card illustrations are read from disk at request time; make sure they ship with the function.
-  outputFileTracingIncludes: { "/s/[code]/opengraph-image": ["./data/share-illustrations/*.jpg"] },
+  outputFileTracingIncludes: {
+    "/s/[code]/opengraph-image": ["./data/share-illustrations/*.jpg"],
+    "/s/[code]/card": ["./data/share-illustrations/*.jpg"],
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

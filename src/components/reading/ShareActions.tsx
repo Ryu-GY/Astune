@@ -26,7 +26,7 @@ export function ShareActions({ data }: { data: ReadingPreviewResponse }) {
 
   return <div className="share-actions">
     <button type="button" className="button" onClick={share}>별 카드 공유하기</button>
-    <a className="button secondary" href={`${path}/opengraph-image`} download={`astune-${data.zenithStar.name}.png`}>카드 이미지 저장</a>
+    <a className="button secondary" href={`${path}/card`} download={`astune-${data.zenithStar.name}.png`}>인스타용 카드 저장</a>
     <p className="help">공유 카드에는 별 이름과 점수만 담기고, 이름·출생 정보는 들어가지 않아요.</p>
     {status ? <p className="help" role="status">{status}</p> : null}
   </div>;
