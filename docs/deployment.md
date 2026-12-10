@@ -62,6 +62,10 @@ node scripts/check-deployment.mjs https://astune.vercel.app
 
 Google 클라이언트에는 JavaScript 원본 `https://astune.vercel.app`, 콜백 `https://astune.vercel.app/api/auth/callback/google`을 등록하고 `BETTER_AUTH_URL=https://astune.vercel.app`로 맞춘다.
 
+## 해설 규칙 게시
+
+운영은 `ASTUNE_RULE_SOURCE=database`라서 내장 해설(`src/lib/readings/fixtures`)을 바꾸고 코드만 배포하면 화면 문구가 바뀌지 않는다. 운영 DB 연결값을 주입한 별도 작업 디렉터리에서 `npx tsx scripts/publish-builtin-rules.ts`로 먼저 확인하고, 이상이 없으면 `--apply`로 새 버전을 만들고 게시한다. 한 트랜잭션에서 실행되며 기존 게시 버전은 삭제하지 않고 보관(ARCHIVED)하고, 게시 기록은 관리자 감사 로그에 남는다. 저장된 리딩은 자기 스냅샷을 유지한다. 되돌릴 때는 운영 DB에서 한 트랜잭션으로 새 버전의 `status`를 `ARCHIVED`로, 이전 버전(예: `rv_builtin_2026q4_v3`)을 `PUBLISHED`로 바꾼다. 화면은 `publishedAt`이 가장 늦은 게시 버전 하나만 읽는다.
+
 ## 확인·복구
 
 `scripts/check-deployment.mjs`는 공개 페이지, 게스트 권한, 미래 날짜, 도시, 실제 계산·해석, 시간 모름 경고를 확인한다. 실제 Google 로그인 → 예제 계산 → 저장 → 보관함 재열기 → 로그아웃도 브라우저에서 확인한다. 성능은 `benchmark-preview.mjs`로 합성 입력을 사용해 측정하며 무료 서버의 유휴 기동은 따로 취급한다.
