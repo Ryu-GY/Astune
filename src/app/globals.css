@@ -149,10 +149,21 @@ input::-webkit-date-and-time-value { text-align: left; min-height: 1.5em; }
 .score-item meter::-webkit-meter-bar { background: #e4e6dc; border: 0; border-radius: 2px; }
 .score-item meter::-webkit-meter-optimum-value { background: #7b8a6d; }
 .result-actions { display: grid; gap: 9px; margin-top: 24px; }
-.share-actions { display: grid; gap: 9px; margin-top: 24px; }
-.share-downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-.share-downloads small { opacity: 0.7; margin-left: 4px; }
-.share-actions .help { text-align: center; margin: 0; }
+.share-actions { display: grid; gap: 12px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+.share-actions h3 { margin: 0; text-align: center; font-family: var(--serif); font-weight: 500; }
+.share-tabs { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.share-tabs button { font: inherit; font-size: 0.9rem; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
+.share-tabs button small { opacity: 0.7; margin-left: 2px; }
+.share-tabs button.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.share-preview { position: relative; margin: 0 auto; display: grid; place-items: center; width: 100%; }
+.share-preview img { display: block; width: auto; height: auto; max-width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(37, 42, 36, 0.14); background: var(--paper); }
+.share-preview-feed img { max-height: 460px; aspect-ratio: 4 / 5; }
+.share-preview-story img { max-height: 520px; aspect-ratio: 9 / 16; }
+.share-preview-link img { aspect-ratio: 1200 / 630; }
+.share-preview-loading { position: absolute; color: var(--muted); font-size: 0.9rem; }
+.share-downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; align-items: center; }
+.share-downloads .help { margin: 0; text-align: center; }
+.share-actions > .help { text-align: center; margin: 0; }
 .result-actions .help { text-align: center; margin: 0; }
 .result-details { margin-top: 26px; }
 .result-details summary { font-size: 12px; color: var(--muted); cursor: pointer; padding-block: 10px; }
