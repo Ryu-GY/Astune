@@ -118,3 +118,38 @@ test("core client maps snake_case and preserves upstream errors", async () => {
   const malformed: typeof fetch = async () => Response.json({ success: true, data: {} });
   await assert.rejects(requestRepresentativeStar(legacy, malformed), { code: "ASTRO_INVALID_RESPONSE", statusCode: 502 });
 });
+
+test("scores spread across a realistic range and differ between dimensions", async () => {
+  const { calculateScores } = await import("../src/lib/readings/scoring");
+  const astro = (altitudeDeg: number, azimuthDeg: number, magnitude: number) => ({
+    selectedStar: { id: 1, displayName: "Test", magnitude },
+    selectedConstellation: { code: "Aur", nameKo: "마차부자리" },
+    metrics: { altitudeDeg, azimuthDeg, zenithDistanceDeg: 90 - altitudeDeg },
+  });
+  const rules = [{ keywords: ["배려", "책임감"] }] as Parameters<typeof calculateScores>[1];
+  const high = calculateScores(astro(88, 90, 0.1), rules);
+  const low = calculateScores(astro(45, 270, 1.9), []);
+  assert(new Set(high.map(s => s.score)).size > 1, "four scores should not all be equal");
+  assert(Math.min(...high.map(s => s.score)) > Math.max(...low.map(s => s.score)) - 10);
+  assert(high.find(s => s.dimension === "love")!.score > high.find(s => s.dimension === "money")!.score);
+  for (const s of [...high, ...low]) assert(s.score >= 35 && s.score <= 99);
+  assert(Math.max(...high.map(s => s.score)) - Math.min(...low.map(s => s.score)) >= 25);
+});
+
+test("scores follow each star's traditional planetary nature", async () => {
+  const { calculateScores } = await import("../src/lib/readings/scoring");
+  const at = (id: number, magnitude: number) => calculateScores({
+    selectedStar: { id, displayName: String(id), magnitude },
+    selectedConstellation: { code: "X", nameKo: "X" },
+    metrics: { altitudeDeg: 80, azimuthDeg: 0, zenithDistanceDeg: 10 },
+  }, []);
+  const by = (scores: { dimension: string; score: number }[], d: string) => scores.find(s => s.dimension === d)!.score;
+  const spica = at(65474, 0.98);      // Venus with a little Mars: love leads
+  assert.equal([...spica].sort((a, b) => b.score - a.score)[0].dimension, "love");
+  const aldebaran = at(21421, 0.87);  // Mars: drive high, love strained
+  assert(by(aldebaran, "career") > by(aldebaran, "love") + 20);
+  const achernar = at(7588, 0.45);    // Jupiter: wealth leads
+  assert.equal([...achernar].sort((a, b) => b.score - a.score)[0].dimension, "money");
+  const castor = at(36850, 1.58);     // Mercury: work leads
+  assert.equal([...castor].sort((a, b) => b.score - a.score)[0].dimension, "career");
+});

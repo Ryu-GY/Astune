@@ -138,7 +138,7 @@ FastAPI의 같은 POST 경로는 `query`, `country_code`, `limit`, `latitude`, `
 | `astronomyMeta` | `sourceLabel`, `catalogVersion`, `engineName`, `candidateCount`, `calculatedAtUtc` |
 | `interpretation` | `selectedStar`, `selectedConstellation`, `metrics`, `ruleVersionId`, `summary`, `sections`, `scores`, `matchedRuleIds`, 천문 메타 |
 
-섹션은 `overview`, `personality`, `love`, `career`, `money` 순서이며 각각 `title`, `content`, `sortOrder`, `sourceRuleId`, `sourceScope`를 포함합니다. 점수는 `personality`, `love`, `career`, `money`의 정수 0~100 및 등급입니다. 해석과 점수는 상징적 규칙이며 preview의 `readingId`는 없습니다.
+섹션은 `overview`, `personality`, `love`, `career`, `money` 순서이며 각각 `title`, `content`, `sortOrder`, `sourceRuleId`, `sourceScope`를 포함합니다. 점수는 `personality`, `love`, `career`, `money`의 정수 0~100 및 등급입니다. 점수는 전통 항성 점성술을 따릅니다. 프톨레마이오스(『테트라비블로스』 I.9)가 정한 별의 행성 성질(예: Capella는 화성·수성, Spica는 금성과 약간의 화성)에 따라 행성별 전통 의미를 영역에 반영합니다. 목성은 재물·행운, 금성은 연애·즐거움, 수성은 일·재주·거래, 화성은 용기·추진력(연애·재물은 마찰), 토성은 인내·지속(연애는 냉담)을 뜻하고, 두 번째 행성은 60%만 반영합니다. 밝을수록, 하늘 꼭대기(남중)에 가까울수록 별의 힘이 강하며(0.6~1.0배), 하늘 꼭대기는 전통적으로 직업·명예의 자리이므로 높이만큼 일 점수를 더합니다. 프톨레마이오스 이후에 만들어진 남쪽 별자리 별 5개(Alnair, Atria, Peacock, Tiaki, Ankaa)는 전통 성질이 없어 별 키워드로 대신합니다. 결과는 20~99로 제한하며 등급은 90 이상 S, 80 A, 70 B, 60 C, 그 아래 D입니다. 별마다의 성질은 `src/lib/readings/star-natures.ts`에 출처와 함께 있습니다. 해석과 점수는 상징적 규칙이며 preview의 `readingId`는 없습니다.
 
 위 예제는 명시한 등급 2.0에서 Capella(HIP 24608), 고도 약 81.564°를 반환합니다. 생략 시 기본 등급은 2.5이며 후보가 49개에서 93개로 확대됩니다. 최대 등급 5.5에서는 후보 집합이 더 넓어지고 개별 해설이 없는 별은 미준비 안내를 받습니다. 해설은 HIP ID가 일치하는 별 규칙에서 선택하며 별자리 규칙을 대신 적용하지 않습니다. 문구는 게시 규칙에 따라 달라집니다.
 
