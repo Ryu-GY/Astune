@@ -5,6 +5,10 @@ import { EXPANDED_PORTRAITS_A } from "./star-portraits-expanded-a";
 import { EXPANDED_PORTRAITS_B } from "./star-portraits-expanded-b";
 import { EXPANDED_PORTRAITS_C } from "./star-portraits-expanded-c";
 import { EXPANDED_PORTRAITS_D } from "./star-portraits-expanded-d";
+import { EXPANDED_PORTRAITS_E } from "./star-portraits-expanded-e";
+import { EXPANDED_PORTRAITS_F } from "./star-portraits-expanded-f";
+import { EXPANDED_PORTRAITS_G } from "./star-portraits-expanded-g";
+import { EXPANDED_PORTRAITS_H } from "./star-portraits-expanded-h";
 import { portraitTemplates } from "./star-portrait";
 import { CAPELLA_READING } from "./capella";
 import { BETELGEUSE_READING } from "./betelgeuse";
@@ -20,6 +24,7 @@ export const STAR_READINGS: StarReading[] = [
   ...[
     ...STAR_PORTRAITS_A, ...STAR_PORTRAITS_B, ...STAR_PORTRAITS_C,
     ...EXPANDED_PORTRAITS_A, ...EXPANDED_PORTRAITS_B, ...EXPANDED_PORTRAITS_C, ...EXPANDED_PORTRAITS_D,
+    ...EXPANDED_PORTRAITS_E, ...EXPANDED_PORTRAITS_F, ...EXPANDED_PORTRAITS_G, ...EXPANDED_PORTRAITS_H,
   ].map(portrait => ({ hipId: portrait.hipId, keywords: portrait.keywords, templates: portraitTemplates(portrait) })),
 ].map(withTraditionalNature);
 

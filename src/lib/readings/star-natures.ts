@@ -102,6 +102,82 @@ export const STAR_NATURES: Record<number, StarNature> = {
   113963: s("mars", "mercury"),    // Markab
   105199: s("saturn", "jupiter"),  // Alderamin (Cepheus)
   71860: c("saturn", "mars"),      // Alpha Lupi
+  // Magnitude 2.5–3.0, added with rules v5.
+  14135: s("saturn"),              // Menkar (Cetus)
+  81377: c("saturn", "venus"),     // Zeta Ophiuchi
+  79593: s("saturn", "venus"),     // Yed Prior, the Serpent-bearer's hand
+  86742: c("saturn", "venus"),     // Cebalrai
+  68002: c("venus", "jupiter"),    // Zeta Centauri, the horse's body
+  59196: c("venus", "jupiter"),    // Delta Centauri, the horse's forelegs
+  65109: c("venus", "mercury"),    // Iota Centauri, near the human part
+  59747: c("venus", "jupiter"),    // Imai (Crux, the Centaur's feet)
+  54872: s("saturn", "venus"),     // Zosma, the Lion's back
+  47908: c("saturn", "mars"),      // Epsilon Leonis, the Lion's head
+  78820: s("mars", "saturn"),      // Acrab, the Scorpion's forehead
+  78265: c("mars", "saturn"),      // Fang, forehead
+  81266: c("mars", "jupiter"),     // Paikauhale, body
+  80112: c("mars", "jupiter"),     // Alniyat, body
+  85696: s("mercury", "mars"),     // Lesath, the sting
+  87073: c("saturn", "venus"),     // Iota1 Scorpii, joints of the tail
+  82514: c("saturn", "venus"),     // Xamidimura, joints of the tail
+  25985: s("saturn", "mercury"),   // Arneb (Lepus)
+  25606: c("saturn", "mercury"),   // Nihal
+  59803: s("mars", "saturn"),      // Gienah (Corvus)
+  61359: c("mars", "saturn"),      // Kraz
+  60965: s("mars", "saturn"),      // Algorab
+  93506: s("jupiter", "mercury"),  // Ascella, the Archer's armpit
+  89931: c("jupiter", "mars"),     // Kaus Media, the bow
+  90496: c("jupiter", "mars"),     // Kaus Borealis, the bow
+  94141: c("mars"),                // Albaldah, the face (Sun and Mars)
+  88635: c("mars"),                // Alnasl, the arrow point (Mars and Moon)
+  74785: s("jupiter", "mercury"),  // Zubeneschamali
+  72622: s("saturn", "mars"),      // Zubenelgenubi
+  77070: s("saturn", "mars"),      // Unukalhai (Serpens)
+  8903: s("mars", "saturn"),       // Sheratan
+  28380: c("mars", "mercury"),     // Mahasim (Auriga)
+  23015: c("mars", "mercury"),     // Hassaleh
+  6686: c("saturn", "venus"),      // Ruchbah (Cassiopeia)
+  67927: c("mercury", "saturn"),   // Muphrid (Bootes)
+  73273: c("saturn", "mars"),      // Beta Lupi
+  76297: c("saturn", "mars"),      // Gamma Lupi
+  52727: c("saturn", "jupiter"),   // Mu Velorum (Argo)
+  35264: c("saturn", "jupiter"),   // Pi Puppis
+  52419: c("saturn", "jupiter"),   // Theta Carinae
+  39757: c("saturn", "jupiter"),   // Tureis
+  48002: c("saturn", "jupiter"),   // Upsilon Carinae
+  32768: c("saturn", "jupiter"),   // Tau Puppis
+  85258: c("venus", "mercury"),    // Beta Arae (the Altar)
+  85792: c("venus", "mercury"),    // Alpha Arae
+  97278: c("mars", "jupiter"),     // Tarazed (Aquila)
+  93747: c("mars", "jupiter"),     // Okab
+  80331: c("saturn", "mars"),      // Athebyne (Draco)
+  85670: s("saturn", "mars"),      // Rastaban
+  61941: s("mercury", "venus"),    // Porrima
+  63608: s("saturn", "mercury"),   // Vindemiatrix
+  26241: c("jupiter", "saturn"),   // Hatysa, Orion's sword
+  23875: s("saturn"),              // Cursa (Eridanus)
+  13847: s("jupiter"),             // Acamar
+  18543: c("saturn"),              // Zaurak
+  80816: c("mercury"),             // Kornephoros (Hercules)
+  84345: s("mercury"),             // Rasalgethi
+  81693: c("mercury"),             // Zeta Herculis
+  18246: c("jupiter", "saturn"),   // Zeta Persei
+  18532: c("jupiter", "saturn"),   // Epsilon Persei
+  14328: c("jupiter", "saturn"),   // Gamma Persei
+  17702: s("mars"),                // Alcyone, the Pleiades (Moon and Mars)
+  26451: s("mars"),                // Tianguan, tip of the Bull's southern horn
+  107556: s("saturn", "jupiter"),  // Deneb Algedi
+  97165: c("venus", "mercury"),    // Fawaris (Cygnus)
+  30343: s("mercury", "venus"),    // Tejat, the Twins' feet
+  36188: s("mercury", "mars"),     // Gomeisa
+  106278: s("saturn", "mercury"),  // Sadalsuud
+  109074: s("saturn", "mercury"),  // Sadalmelik
+  1067: s("mars", "mercury"),      // Algenib (Pegasus)
+  112158: c("mars", "mercury"),    // Matar
+  64962: c("saturn", "venus"),     // Gamma Hydrae
+  10064: c("mercury"),             // Beta Trianguli
+  54539: c("mars"),                // Psi Ursae Majoris
+  75097: s("saturn", "venus"),     // Pherkad
 };
 
 /**
