@@ -227,7 +227,7 @@ pre { background: #edf0e6; padding: 16px; overflow: auto; font-size: 12px; }
   .brand svg { width: 21px; height: 21px; }
   .desktop-nav, .header-note { display: none; }
   .mobile-header-note { display: block; margin-left: auto; font-family: Georgia, serif; font-size: 7px; letter-spacing: 1.8px; color: var(--gold); }
-  .mobile-nav { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; bottom: 0; left: 0; right: 0; height: calc(70px + env(safe-area-inset-bottom, 0px)); padding: 5px 20px calc(5px + env(safe-area-inset-bottom, 0px)); background: #f9f8f2f5; backdrop-filter: blur(18px); border-top: 1px solid #d7d9ce; z-index: 20; }
+  .mobile-nav { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; bottom: 0; left: 0; right: 0; height: calc(70px + env(safe-area-inset-bottom, 0px)); padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px)); background: #f9f8f2f5; backdrop-filter: blur(18px); border-top: 1px solid #d7d9ce; z-index: 20; }
   .mobile-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #858b7a; font-size: 10px; position: relative; min-height: 50px; }
   .mobile-nav svg { width: 22px; height: 22px; }
   .mobile-nav a.active { color: var(--accent); font-weight: 700; }

@@ -9,6 +9,8 @@ const MINUTE = 60_000;
 export const API_RATE_LIMITS: ReadonlyArray<readonly [prefix: string, rule: Rule]> = [
   // Each preview runs a full astronomy calculation on the shared calculation server.
   ["/api/v1/readings/preview", { limit: 20, windowMs: MINUTE }],
+  // A compatibility check runs two calculations.
+  ["/api/v1/compatibility", { limit: 10, windowMs: MINUTE }],
   // Location lookups may reach the external geocoder.
   ["/api/v1/locations", { limit: 30, windowMs: MINUTE }],
   ["/api/v1/horoscopes", { limit: 30, windowMs: MINUTE }],
