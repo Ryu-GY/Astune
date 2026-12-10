@@ -6,6 +6,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 const items: { href: string; label: string; icon: IconName }[] = [
   { href: "/", label: "홈", icon: "home" },
   { href: "/readings/preview", label: "별 찾기", icon: "star" },
+  { href: "/compatibility", label: "궁합", icon: "heart" },
   { href: "/horoscope", label: "오늘의 운세", icon: "sun" },
   { href: "/me/readings", label: "내 리딩", icon: "book" },
 ];
