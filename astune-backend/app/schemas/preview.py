@@ -23,6 +23,7 @@ class PreviewRequest(BaseModel):
     timezone: str | None = Field(default=None, min_length=1, max_length=80)
     dst_fold: int | None = Field(default=None, ge=0, le=1, strict=True)
     max_magnitude: float = Field(default=2.5, ge=-2, le=5.5, strict=True)
+    extra_star_ids: list[int] = Field(default_factory=list, max_length=300, description="max_magnitude보다 어두워도 후보에 넣을 HIP 번호(점성술 기록이 있는 별).")
 
     @field_validator("birth_date", mode="before")
     @classmethod
@@ -50,6 +51,8 @@ class PreviewRequest(BaseModel):
             raise ValueError("city_name 또는 latitude/longitude 중 하나는 반드시 필요합니다.")
         if (self.latitude is None) != (self.longitude is None):
             raise ValueError("latitude와 longitude를 함께 입력해 주세요.")
+        if any(star_id <= 0 for star_id in self.extra_star_ids):
+            raise ValueError("extra_star_ids에는 양의 HIP 번호만 넣을 수 있습니다.")
         if self.birth_time.tzinfo is not None:
             raise ValueError("출생 시간에는 오프셋 대신 별도의 timezone을 사용해 주세요.")
         return self

@@ -20,7 +20,7 @@ const astro: AstroResult = {
 };
 const textRule = { title: "Test", keywordsCsv: "몰입", generalText: "게시된 {starName} 해석", loveText: "", careerText: "", moneyText: "" };
 
-test("all 177 seeded stars and unavailable fallback match builtin output through preview", async t => {
+test("all 247 seeded stars and unavailable fallback match builtin output through preview", async t => {
   const db = testDatabase(); t.after(() => db.cleanup());
   const admin = await db.prisma.user.create({ data: { email: "seed@astune.local", role: "ADMIN" } });
   assert.equal((await seedDefaultRules(db.prisma, admin.id)).status, "PUBLISHED");
@@ -30,7 +30,7 @@ test("all 177 seeded stars and unavailable fallback match builtin output through
   const builtin = new InMemoryRuleRepository(DEFAULT_RULE_VERSION, DEFAULT_INTERPRETATION_RULES);
   const database = new PrismaRuleRepository(db.prisma);
   const ids = DEFAULT_INTERPRETATION_RULES.filter(r => r.scopeType === "star").map(r => r.starId!);
-  assert.equal(new Set(ids).size, 177);
+  assert.equal(new Set(ids).size, 247);
   for (const id of [...ids, 1]) {
     const selected = { ...astro, selectedStar: { ...astro.selectedStar, id } };
     const calculate = async () => ({ astro: selected, astronomyMeta: { sourceLabel: "fixture", engineName: "Skyfield", catalogVersion: "test", candidateCount: 1, calculatedAtUtc: "1995-05-05T06:00:00Z" } });
@@ -40,7 +40,7 @@ test("all 177 seeded stars and unavailable fallback match builtin output through
     assert.equal(dbResult.interpretation.sections.length, 5);
     assert.equal(dbResult.interpretation.scores.length, 4);
     assert(dbResult.interpretation.sections.every(s => s.content.length > 20 && !/[{}]/.test(s.content)));
-    const expectedId = id === 1 ? "ir_global_unavailable_v5" : `ir_star_${id}_v5`;
+    const expectedId = id === 1 ? "ir_global_unavailable_v6" : `ir_star_${id}_v6`;
     assert(dbResult.interpretation.sections.every(s => s.sourceRuleId === expectedId), String(id));
   }
   assert.deepEqual(

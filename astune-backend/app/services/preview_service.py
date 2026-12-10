@@ -42,6 +42,7 @@ def build_preview(payload: PreviewRequest) -> PreviewResponse:
             timezone=location.timezone, location_name=payload.location_name or location.city_name or "Coordinates",
             latitude=location.latitude, longitude=location.longitude,
             dst_fold=payload.dst_fold, max_magnitude=payload.max_magnitude,
+            extra_star_ids=payload.extra_star_ids,
         ))
     record_calculation(result.astronomy_meta)
     return PreviewResponse(data=PreviewData(

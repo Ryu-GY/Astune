@@ -178,6 +178,77 @@ export const STAR_NATURES: Record<number, StarNature> = {
   10064: c("mercury"),             // Beta Trianguli
   54539: c("mars"),                // Psi Ursae Majoris
   75097: s("saturn", "venus"),     // Pherkad
+  // Fainter stars with a recorded nature (coverage.ts RECORDED_FAINT_STAR_IDS), added with rules v6.
+  8832: s("mars", "saturn"),       // Mesarthim, the Ram's horn
+  14838: c("venus"),               // Botein, the Ram's tail
+  20205: s("saturn", "mercury"),   // Prima Hyadum
+  20889: c("saturn", "mercury"),   // Ain, in the Hyades
+  29655: s("mercury", "venus"),    // Propus, the Twins' feet
+  32246: s("saturn"),              // Mebsuta
+  35550: s("saturn"),              // Wasat
+  40526: c("mars"),                // Tarf
+  42806: s("mars"),                // Asellus Borealis (Mars and Sun)
+  42911: s("mars"),                // Asellus Australis (Mars and Sun)
+  44066: s("saturn", "mercury"),   // Acubens, the Crab's claw
+  48455: s("saturn", "mars"),      // Rasalas, the Lion's head
+  49583: s("mercury", "saturn"),   // Al Jabhah
+  50335: s("saturn", "mercury"),   // Adhafera
+  54879: s("saturn", "venus"),     // Chertan
+  57757: s("mercury", "mars"),     // Zavijava
+  60129: s("mercury", "venus"),    // Zaniah
+  69701: s("mercury", "mars"),     // Syrma
+  69974: s("mercury", "mars"),     // Khambalia
+  76333: s("saturn", "mars"),      // Zubenelhakrabi
+  79882: s("saturn", "venus"),     // Yed Posterior
+  88048: s("saturn", "venus"),     // Sinistra
+  89341: s("jupiter", "mars"),     // Polis
+  93683: s("mars"),                // Manubrium (Sun and Mars)
+  95241: c("jupiter", "saturn"),   // Arkab Prior, the Archer's leg
+  95347: c("jupiter", "saturn"),   // Rukbat, the Archer's knee
+  98066: s("venus", "saturn"),     // Terebellum
+  100064: s("venus", "mars"),      // Algedi, the Goat's horn
+  100345: s("saturn", "venus"),    // Dabih
+  100881: s("saturn", "venus"),    // Oculus
+  101027: s("saturn", "venus"),    // Bos
+  104019: s("mars", "mercury"),    // Armus
+  104139: s("saturn", "jupiter"),  // Dorsum
+  106723: s("saturn", "jupiter"),  // Castra
+  106985: s("saturn", "jupiter"),  // Nashira
+  102618: s("saturn", "mercury"),  // Albali
+  110003: s("saturn", "mercury"),  // Ancha
+  110395: s("saturn", "mercury"),  // Sadachbia
+  111710: s("saturn", "mercury"),  // Situla
+  113136: s("saturn", "jupiter"),  // Skat
+  7097: s("saturn", "jupiter"),    // Alpherg
+  9487: s("mars", "mercury"),      // Alrescha, the knot
+  8645: s("saturn"),               // Baten Kaitos
+  12706: c("saturn"),              // Kaffaljidhma
+  59774: s("mars"),                // Megrez
+  65477: c("mars"),                // Alcor
+  68756: s("saturn", "mars"),      // Thuban
+  71075: s("mercury", "saturn"),   // Seginus
+  73555: s("mercury", "saturn"),   // Nekkar
+  74666: s("mercury", "saturn"),   // Princeps
+  75411: s("mercury", "saturn"),   // Alkalurops
+  84379: c("mercury"),             // Sarin
+  85693: c("mercury"),             // Maasym
+  92420: s("venus", "mercury"),    // Sheliak
+  93194: s("venus", "mercury"),    // Sulafat
+  95947: s("venus", "mercury"),    // Albireo
+  101769: c("saturn", "mars"),     // Rotanev (Delphinus)
+  101958: c("saturn", "mars"),     // Sualocin
+  8796: s("mercury"),              // Mothallah
+  23453: s("mars", "mercury"),     // Saclateni, one of the Kids
+  23767: s("mars", "mercury"),     // Haedus, one of the Kids
+  26207: c("jupiter", "saturn"),   // Meissa, Orion's head
+  30122: c("venus"),               // Furud
+  34045: c("venus"),               // Muliphein
+  53740: s("venus", "mercury"),    // Alkes, the Cup
+  55282: s("venus", "mercury"),    // Labrum
+  59199: s("mars", "saturn"),      // Alchiba
+  59316: s("mars", "saturn"),      // Minkar
+  106032: s("saturn", "jupiter"),  // Alfirk
+  116727: c("saturn", "jupiter"),  // Errai
 };
 
 /**
