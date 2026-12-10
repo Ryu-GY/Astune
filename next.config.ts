@@ -22,6 +22,11 @@ const config: NextConfig = {
   // Keep verification builds separate from a running development server.
   distDir: process.env.ASTUNE_NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
+  // Share-card illustrations are read from disk at request time; make sure they ship with the function.
+  outputFileTracingIncludes: {
+    "/s/[code]/opengraph-image": ["./data/share-illustrations/*.jpg"],
+    "/s/[code]/card": ["./data/share-illustrations/*.jpg"],
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
