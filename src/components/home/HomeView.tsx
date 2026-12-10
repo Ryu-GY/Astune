@@ -9,7 +9,7 @@ const services: { href: string; title: string; english: string; description: str
   { href: "/compatibility", title: "별 궁합", english: "TWO STARS", icon: "heart", art: "Lyr", cta: "궁합 보기",
     description: "두 사람의 별과 전통 행성의 우호 관계로 보는 연애·친구·가족·동료 궁합." },
   { href: "/horoscope", title: "오늘의 운세", english: "TODAY'S SKY", icon: "sun", art: "Leo", cta: "운세 보기",
-    description: "생년월일로 찾은 나의 별자리와 매일 새롭게 바뀌는 오늘의 이야기." },
+    description: "나의 별과 오늘을 다스리는 행성이 만나 매일 새롭게 전하는 오늘의 이야기." },
 ];
 
 const steps = [
