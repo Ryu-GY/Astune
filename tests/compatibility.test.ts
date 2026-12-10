@@ -45,8 +45,9 @@ test("compatibility service reads both people and writes text for every relation
   for (const relation of RELATIONS) {
     const r = result.results[relation];
     assert.equal(r.paragraphs.length, 3);
-    assert.match(r.paragraphs[0], /민지의 별은 Capella/);
-    assert.match(r.paragraphs[0], /화성과 금성은 서로 돕는 친구 행성/);
+    assert.match(r.paragraphs[0], /민지의 별은 Capella, 상대의 별은 Vega입니다/);
+    assert.ok(!r.paragraphs[0].includes("전통"));
+    assert.match(r.paragraphs[0], /화성과 금성을 서로 돕는 친구 행성/);
     assert.ok(!r.paragraphs.join("").includes("undefined"));
   }
   await assert.rejects(compareCompatibility({ relation: "enemy", people: [person("1995"), person("1998")] }, calculate as never));

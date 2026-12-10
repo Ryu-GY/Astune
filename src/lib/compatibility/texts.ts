@@ -6,13 +6,13 @@ export const PLANET_KO: Record<Planet, string> = { jupiter: "목성", venus: "�
 /** Every planet name ends in 성, so the particles that follow are always 은, 과, 이, 을. */
 function nature(planets: Planet[]) {
   if (!planets.length) return null;
-  return planets[1] ? `${PLANET_KO[planets[0]]}에 ${PLANET_KO[planets[1]]}이 조금 섞인 성질` : `${PLANET_KO[planets[0]]}의 성질`;
+  return planets[1] ? `${PLANET_KO[planets[0]]}에 ${PLANET_KO[planets[1]]}이 조금 섞인 기질` : `${PLANET_KO[planets[0]]}의 기질`;
 }
 
 const BOND_LINE: Record<Bond, (a: string, b: string) => string> = {
-  friend: (a, b) => `전통 점성술에서 ${a}과 ${b}은 서로 돕는 친구 행성으로 여겨졌습니다. 한쪽의 기운이 다른 쪽을 북돋우는 짝입니다.`,
-  kin: a => `두 별 모두 ${a}의 성질을 타고나, 전통적으로 같은 기질을 나누는 짝으로 읽힙니다. 말하지 않아도 통하는 부분이 많은 대신 약한 부분도 닮기 쉽습니다.`,
-  enemy: (a, b) => `전통 점성술에서 ${a}과 ${b}은 서로 맞서는 행성으로 여겨졌습니다. 끌리는 만큼 부딪히기도 쉬운 짝이라, 차이를 이해하는 데서 관계의 깊이가 생깁니다.`,
+  friend: (a, b) => `옛 점성가들은 ${a}과 ${b}을 서로 돕는 친구 행성으로 보았습니다. 한쪽의 기운이 다른 쪽을 북돋우는 짝입니다.`,
+  kin: a => `둘 다 ${a}을 중심에 둔 별이라, 말하지 않아도 통하는 부분이 많은 대신 약한 부분도 닮기 쉽습니다.`,
+  enemy: (a, b) => `옛 점성가들은 ${a}과 ${b}을 서로 맞서는 행성으로 보았습니다. 끌리는 만큼 부딪히기도 쉬워서, 차이를 이해하는 데서 관계의 깊이가 생깁니다.`,
 };
 
 const LEVEL_TEXT: Record<Relation, Record<PairAnalysis["level"], string>> = {
@@ -83,11 +83,14 @@ export type PersonLabel = { label: string; starName: string };
 export function compatibilityText(relation: Relation, pair: PairAnalysis, a: PersonLabel, b: PersonLabel): string[] {
   const [pa, pb] = pair.planets;
   const na = nature(pa), nb = nature(pb);
-  const starLine = (p: PersonLabel, n: string | null) => n
-    ? `${p.label}의 별은 ${p.starName}, 전통적으로 ${n}을 띤 별입니다.`
-    : `${p.label}의 별은 ${p.starName}, 전통 성질이 기록되지 않은 남쪽 하늘의 별이라 어느 쪽에도 치우치지 않은 기운으로 읽습니다.`;
+  const side = (p: PersonLabel) => p.label === "나" ? "나는" : `${p.label} 쪽은`;
+  const unknown = "옛 기록에 성질이 남지 않은 남쪽 하늘의 별이라 어느 쪽에도 치우치지 않은 기운으로 읽습니다";
+  const natures = na && nb ? `${side(a)} ${na}을, ${side(b)} ${nb}을 타고났습니다.`
+    : na ? `${side(a)} ${na}을 타고났고, ${b.label}의 별은 ${unknown}.`
+    : nb ? `${side(b)} ${nb}을 타고났고, ${a.label}의 별은 ${unknown}.`
+    : `두 별 모두 ${unknown}.`;
   const bond = pair.mainBond ? BOND_LINE[pair.mainBond](PLANET_KO[pa[0]], PLANET_KO[pb[0]]) : "";
-  const intro = [starLine(a, na), starLine(b, nb), bond].filter(Boolean).join(" ");
+  const intro = [`${a.label}의 별은 ${a.starName}, ${b.label}의 별은 ${b.starName}입니다.`, natures, bond].filter(Boolean).join(" ");
   const role = (p: PersonLabel, planets: Planet[]) => planets[0]
     ? `${p.label === "나" ? "나는" : `${p.label} 쪽은`} ${ROLE[relation][planets[0]]}.` : "";
   const roles = pa[0] && pa[0] === pb[0]
