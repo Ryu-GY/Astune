@@ -11,7 +11,7 @@ export default function NotFound() {
       <p>주소가 바뀌었거나 사라진 페이지예요. 아래에서 다시 시작해 보세요.</p>
     </header>
     <div className="not-found-actions">
-      <Link href="/" className="button">나의 별 찾기</Link>
+      <Link href="/readings/preview" className="button">나의 별 찾기</Link>
       <Link href="/horoscope" className="button secondary">오늘의 운세</Link>
     </div>
   </section>;

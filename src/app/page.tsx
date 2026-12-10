@@ -1,5 +1,5 @@
-import { ReadingExperience } from "@/components/reading/ReadingExperience";
+import { HomeView } from "@/components/home/HomeView";
 
 export default function HomePage() {
-  return <ReadingExperience />;
+  return <HomeView />;
 }
