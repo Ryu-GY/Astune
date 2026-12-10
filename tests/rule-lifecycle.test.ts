@@ -40,7 +40,7 @@ test("all 247 seeded stars and unavailable fallback match builtin output through
     assert.equal(dbResult.interpretation.sections.length, 5);
     assert.equal(dbResult.interpretation.scores.length, 4);
     assert(dbResult.interpretation.sections.every(s => s.content.length > 20 && !/[{}]/.test(s.content)));
-    const expectedId = id === 1 ? "ir_global_unavailable_v6" : `ir_star_${id}_v6`;
+    const expectedId = id === 1 ? "ir_global_unavailable_v7" : `ir_star_${id}_v7`;
     assert(dbResult.interpretation.sections.every(s => s.sourceRuleId === expectedId), String(id));
   }
   assert.deepEqual(
