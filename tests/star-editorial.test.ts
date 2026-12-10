@@ -3,14 +3,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { RuleBasedInterpretationEngine } from "../src/lib/readings/interpreter";
 import { DEFAULT_INTERPRETATION_RULES, DEFAULT_RULE_VERSION } from "../src/lib/readings/fixtures/default-rules";
-import { DEFAULT_READING_MAX_MAGNITUDE } from "../src/lib/readings/coverage";
+import { DEFAULT_READING_MAX_MAGNITUDE, RECORDED_FAINT_STAR_IDS } from "../src/lib/readings/coverage";
 import { buildReading } from "../src/lib/reading/interpreter";
 import type { AstroResult } from "../src/lib/readings/types";
 
 const catalog = JSON.parse(readFileSync("data/astro/bright-stars.json", "utf8")) as {
   hipId: number; name: string; constellationCode: string; magnitude: number;
 }[];
-const candidates = catalog.filter(s => s.magnitude <= DEFAULT_READING_MAX_MAGNITUDE);
+const candidates = catalog.filter(s => s.magnitude <= DEFAULT_READING_MAX_MAGNITUDE || RECORDED_FAINT_STAR_IDS.includes(s.hipId));
 const engine = new RuleBasedInterpretationEngine();
 function astronomy(id: number): AstroResult {
   const star = catalog.find(s => s.hipId === id)!;
@@ -25,10 +25,10 @@ const interpret = (astro: AstroResult, rules = DEFAULT_INTERPRETATION_RULES) =>
 
 test("expanded calculation catalog has exactly one complete individual portrait per star", () => {
   assert.equal(catalog.filter(s => s.magnitude <= 2).length, 49);
-  assert.equal(candidates.length, 177);
+  assert.equal(candidates.length, 247);
   const rules = DEFAULT_INTERPRETATION_RULES.filter(r => r.scopeType === "star");
-  assert.equal(rules.length, 177);
-  assert.equal(new Set(rules.map(r => r.starId)).size, 177);
+  assert.equal(rules.length, 247);
+  assert.equal(new Set(rules.map(r => r.starId)).size, 247);
   assert.deepEqual(rules.map(r => r.starId).sort((a, b) => a! - b!), candidates.map(s => s.hipId).sort((a, b) => a - b));
   assert(!DEFAULT_INTERPRETATION_RULES.some(r => r.scopeType === "constellation"));
 });
@@ -40,7 +40,7 @@ test("each star has substantive distinct explanations in all five sections, with
     assert.equal(result.sections.length, 5);
     for (const section of result.sections) {
       const label = `${star.hipId}/${section.type}`;
-      assert.equal(section.sourceRuleId, `ir_star_${star.hipId}_v5`, label);
+      assert.equal(section.sourceRuleId, `ir_star_${star.hipId}_v6`, label);
       assert.equal(section.sourceScope, "star", label);
       assert(section.content.length >= 400, label);
       assert.equal(section.content.split(/\n\s*\n/).length, 3, label);
@@ -114,7 +114,19 @@ test("readings follow each star's traditional planetary nature, like the scores"
     }
     checked++;
   }
-  assert.equal(checked, 163);
+  assert.equal(checked, 233);
   const alkaid = interpret(astronomy(67301)).sections.find(s => s.type === "love")!.content;
   assert.match(alkaid, /화성/);
+});
+
+test("recorded faint stars join the candidates only when the limit reaches the default", async () => {
+  const { getBrightStarCatalog } = await import("../src/lib/astronomy/star-catalog");
+  const { RECORDED_FAINT_STAR_IDS: faint, recordedFaintStars } = await import("../src/lib/readings/coverage");
+  assert.equal(faint.length, 70);
+  assert.ok(faint.every(id => catalog.find(s => s.hipId === id)!.magnitude > DEFAULT_READING_MAX_MAGNITUDE));
+  assert.ok(faint.every(id => !/^HIP /.test(catalog.find(s => s.hipId === id)!.name)));
+  assert.equal(getBrightStarCatalog().length, 247);
+  assert.equal(getBrightStarCatalog(2.5).length, 93);
+  assert.deepEqual(recordedFaintStars(2), []);
+  assert.equal(getBrightStarCatalog(4).filter(s => s.magnitude > 4).length, faint.filter(id => catalog.find(s => s.hipId === id)!.magnitude > 4).length);
 });

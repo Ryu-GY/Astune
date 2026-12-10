@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { CatalogStar } from "@/lib/astronomy/types";
 import catalogMetadata from "../../../data/astro/bright-stars.meta.json";
-import { DEFAULT_READING_MAX_MAGNITUDE } from "@/lib/readings/coverage";
+import { DEFAULT_READING_MAX_MAGNITUDE, recordedFaintStars } from "@/lib/readings/coverage";
 
 let cachedCatalog: CatalogStar[] | null = null;
 
@@ -22,7 +22,8 @@ function loadCatalog(): CatalogStar[] {
 }
 
 export function getBrightStarCatalog(maxMagnitude = DEFAULT_READING_MAX_MAGNITUDE) {
+  const recorded = new Set(recordedFaintStars(maxMagnitude));
   return loadCatalog()
-    .filter((star) => star.magnitude <= maxMagnitude)
+    .filter((star) => star.magnitude <= maxMagnitude || recorded.has(star.hipId))
     .sort((a, b) => a.magnitude - b.magnitude);
 }

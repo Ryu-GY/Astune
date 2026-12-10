@@ -2315,7 +2315,7 @@
   },
   {
     "hipId": 30122,
-    "name": "HIP 30122",
+    "name": "Furud",
     "constellationCode": "CMa",
     "constellationName": "Canis Major",
     "magnitude": 3.02,
@@ -2341,7 +2341,7 @@
   },
   {
     "hipId": 59316,
-    "name": "HIP 59316",
+    "name": "Minkar",
     "constellationCode": "Crv",
     "constellationName": "Corvus",
     "magnitude": 3.02,
@@ -2380,7 +2380,7 @@
   },
   {
     "hipId": 71075,
-    "name": "HIP 71075",
+    "name": "Seginus",
     "constellationCode": "Boo",
     "constellationName": "Bootes",
     "magnitude": 3.04,
@@ -2393,7 +2393,7 @@
   },
   {
     "hipId": 95947,
-    "name": "HIP 95947",
+    "name": "Albireo",
     "constellationCode": "Cyg",
     "constellationName": "Cygnus",
     "magnitude": 3.05,
@@ -2406,7 +2406,7 @@
   },
   {
     "hipId": 100345,
-    "name": "HIP 100345",
+    "name": "Dabih",
     "constellationCode": "Cap",
     "constellationName": "Capricornus",
     "magnitude": 3.05,
@@ -2419,7 +2419,7 @@
   },
   {
     "hipId": 32246,
-    "name": "HIP 32246",
+    "name": "Mebsuta",
     "constellationCode": "Gem",
     "constellationName": "Gemini",
     "magnitude": 3.06,
@@ -2562,7 +2562,7 @@
   },
   {
     "hipId": 84379,
-    "name": "HIP 84379",
+    "name": "Sarin",
     "constellationCode": "Her",
     "constellationName": "Hercules",
     "magnitude": 3.12,
@@ -2679,7 +2679,7 @@
   },
   {
     "hipId": 23767,
-    "name": "HIP 23767",
+    "name": "Haedus",
     "constellationCode": "Aur",
     "constellationName": "Auriga",
     "magnitude": 3.18,
@@ -2770,7 +2770,7 @@
   },
   {
     "hipId": 116727,
-    "name": "HIP 116727",
+    "name": "Errai",
     "constellationCode": "Cep",
     "constellationName": "Cepheus",
     "magnitude": 3.21,
@@ -2796,7 +2796,7 @@
   },
   {
     "hipId": 79882,
-    "name": "HIP 79882",
+    "name": "Yed Posterior",
     "constellationCode": "Oph",
     "constellationName": "Ophiuchus",
     "magnitude": 3.23,
@@ -2822,7 +2822,7 @@
   },
   {
     "hipId": 106032,
-    "name": "HIP 106032",
+    "name": "Alfirk",
     "constellationCode": "Cep",
     "constellationName": "Cepheus",
     "magnitude": 3.23,
@@ -2900,7 +2900,7 @@
   },
   {
     "hipId": 93194,
-    "name": "HIP 93194",
+    "name": "Sulafat",
     "constellationCode": "Lyr",
     "constellationName": "Lyra",
     "magnitude": 3.25,
@@ -2952,7 +2952,7 @@
   },
   {
     "hipId": 113136,
-    "name": "HIP 113136",
+    "name": "Skat",
     "constellationCode": "Aqr",
     "constellationName": "Aquarius",
     "magnitude": 3.27,
@@ -3030,7 +3030,7 @@
   },
   {
     "hipId": 29655,
-    "name": "HIP 29655",
+    "name": "Propus",
     "constellationCode": "Gem",
     "constellationName": "Gemini",
     "magnitude": 3.31,
@@ -3082,7 +3082,7 @@
   },
   {
     "hipId": 59774,
-    "name": "HIP 59774",
+    "name": "Megrez",
     "constellationCode": "UMa",
     "constellationName": "Ursa Major",
     "magnitude": 3.32,
@@ -3108,7 +3108,7 @@
   },
   {
     "hipId": 88048,
-    "name": "HIP 88048",
+    "name": "Sinistra",
     "constellationCode": "Oph",
     "constellationName": "Ophiuchus",
     "magnitude": 3.32,
@@ -3147,7 +3147,7 @@
   },
   {
     "hipId": 54879,
-    "name": "HIP 54879",
+    "name": "Chertan",
     "constellationCode": "Leo",
     "constellationName": "Leo",
     "magnitude": 3.33,
@@ -3277,7 +3277,7 @@
   },
   {
     "hipId": 26207,
-    "name": "HIP 26207",
+    "name": "Meissa",
     "constellationCode": "Ori",
     "constellationName": "Orion",
     "magnitude": 3.39,
@@ -3420,7 +3420,7 @@
   },
   {
     "hipId": 8796,
-    "name": "HIP 8796",
+    "name": "Mothallah",
     "constellationCode": "Tri",
     "constellationName": "Triangulum",
     "magnitude": 3.42,
@@ -3485,7 +3485,7 @@
   },
   {
     "hipId": 50335,
-    "name": "HIP 50335",
+    "name": "Adhafera",
     "constellationCode": "Leo",
     "constellationName": "Leo",
     "magnitude": 3.43,
@@ -3563,7 +3563,7 @@
   },
   {
     "hipId": 74666,
-    "name": "HIP 74666",
+    "name": "Princeps",
     "constellationCode": "Boo",
     "constellationName": "Bootes",
     "magnitude": 3.46,
@@ -3576,7 +3576,7 @@
   },
   {
     "hipId": 12706,
-    "name": "HIP 12706",
+    "name": "Kaffaljidhma",
     "constellationCode": "Cet",
     "constellationName": "Cetus",
     "magnitude": 3.47,
@@ -3602,7 +3602,7 @@
   },
   {
     "hipId": 49583,
-    "name": "HIP 49583",
+    "name": "Al Jabhah",
     "constellationCode": "Leo",
     "constellationName": "Leo",
     "magnitude": 3.48,
@@ -3667,7 +3667,7 @@
   },
   {
     "hipId": 73555,
-    "name": "HIP 73555",
+    "name": "Nekkar",
     "constellationCode": "Boo",
     "constellationName": "Bootes",
     "magnitude": 3.49,
@@ -3719,7 +3719,7 @@
   },
   {
     "hipId": 35550,
-    "name": "HIP 35550",
+    "name": "Wasat",
     "constellationCode": "Gem",
     "constellationName": "Gemini",
     "magnitude": 3.5,
@@ -3810,7 +3810,7 @@
   },
   {
     "hipId": 92420,
-    "name": "HIP 92420",
+    "name": "Sheliak",
     "constellationCode": "Lyr",
     "constellationName": "Lyra",
     "magnitude": 3.52,
@@ -3849,7 +3849,7 @@
   },
   {
     "hipId": 20889,
-    "name": "HIP 20889",
+    "name": "Ain",
     "constellationCode": "Tau",
     "constellationName": "Taurus",
     "magnitude": 3.53,
@@ -3862,7 +3862,7 @@
   },
   {
     "hipId": 40526,
-    "name": "HIP 40526",
+    "name": "Tarf",
     "constellationCode": "Cnc",
     "constellationName": "Cancer",
     "magnitude": 3.53,
@@ -4005,7 +4005,7 @@
   },
   {
     "hipId": 55282,
-    "name": "HIP 55282",
+    "name": "Labrum",
     "constellationCode": "Crt",
     "constellationName": "Crater",
     "magnitude": 3.56,
@@ -4096,7 +4096,7 @@
   },
   {
     "hipId": 100064,
-    "name": "HIP 100064",
+    "name": "Algedi",
     "constellationCode": "Cap",
     "constellationName": "Capricornus",
     "magnitude": 3.58,
@@ -4148,7 +4148,7 @@
   },
   {
     "hipId": 57757,
-    "name": "HIP 57757",
+    "name": "Zavijava",
     "constellationCode": "Vir",
     "constellationName": "Virgo",
     "magnitude": 3.59,
@@ -4317,7 +4317,7 @@
   },
   {
     "hipId": 7097,
-    "name": "HIP 7097",
+    "name": "Alpherg",
     "constellationCode": "Psc",
     "constellationName": "Pisces",
     "magnitude": 3.62,
@@ -4395,7 +4395,7 @@
   },
   {
     "hipId": 101769,
-    "name": "HIP 101769",
+    "name": "Rotanev",
     "constellationCode": "Del",
     "constellationName": "Delphinus",
     "magnitude": 3.64,
@@ -4408,7 +4408,7 @@
   },
   {
     "hipId": 20205,
-    "name": "HIP 20205",
+    "name": "Prima Hyadum",
     "constellationCode": "Tau",
     "constellationName": "Taurus",
     "magnitude": 3.65,
@@ -4499,7 +4499,7 @@
   },
   {
     "hipId": 68756,
-    "name": "HIP 68756",
+    "name": "Thuban",
     "constellationCode": "Dra",
     "constellationName": "Draco",
     "magnitude": 3.67,
@@ -4603,7 +4603,7 @@
   },
   {
     "hipId": 23453,
-    "name": "HIP 23453",
+    "name": "Saclateni",
     "constellationCode": "Aur",
     "constellationName": "Auriga",
     "magnitude": 3.69,
@@ -4642,7 +4642,7 @@
   },
   {
     "hipId": 106985,
-    "name": "HIP 106985",
+    "name": "Nashira",
     "constellationCode": "Cap",
     "constellationName": "Capricornus",
     "magnitude": 3.69,
@@ -4889,7 +4889,7 @@
   },
   {
     "hipId": 8645,
-    "name": "HIP 8645",
+    "name": "Baten Kaitos",
     "constellationCode": "Cet",
     "constellationName": "Cetus",
     "magnitude": 3.74,
@@ -4993,7 +4993,7 @@
   },
   {
     "hipId": 93683,
-    "name": "HIP 93683",
+    "name": "Manubrium",
     "constellationCode": "Sgr",
     "constellationName": "Sagittarius",
     "magnitude": 3.76,
@@ -5123,7 +5123,7 @@
   },
   {
     "hipId": 101958,
-    "name": "HIP 101958",
+    "name": "Sualocin",
     "constellationCode": "Del",
     "constellationName": "Delphinus",
     "magnitude": 3.77,
@@ -5227,7 +5227,7 @@
   },
   {
     "hipId": 102618,
-    "name": "HIP 102618",
+    "name": "Albali",
     "constellationCode": "Aqr",
     "constellationName": "Aquarius",
     "magnitude": 3.78,
@@ -5383,7 +5383,7 @@
   },
   {
     "hipId": 9487,
-    "name": "HIP 9487",
+    "name": "Alrescha",
     "constellationCode": "Psc",
     "constellationName": "Pisces",
     "magnitude": 3.82,
@@ -5591,7 +5591,7 @@
   },
   {
     "hipId": 89341,
-    "name": "HIP 89341",
+    "name": "Polis",
     "constellationCode": "Sgr",
     "constellationName": "Sagittarius",
     "magnitude": 3.84,
@@ -5812,7 +5812,7 @@
   },
   {
     "hipId": 110395,
-    "name": "HIP 110395",
+    "name": "Sadachbia",
     "constellationCode": "Aqr",
     "constellationName": "Aquarius",
     "magnitude": 3.86,
@@ -5916,7 +5916,7 @@
   },
   {
     "hipId": 8832,
-    "name": "HIP 8832",
+    "name": "Mesarthim",
     "constellationCode": "Ari",
     "constellationName": "Aries",
     "magnitude": 3.88,
@@ -5929,7 +5929,7 @@
   },
   {
     "hipId": 48455,
-    "name": "HIP 48455",
+    "name": "Rasalas",
     "constellationCode": "Leo",
     "constellationName": "Leo",
     "magnitude": 3.88,
@@ -6007,7 +6007,7 @@
   },
   {
     "hipId": 60129,
-    "name": "HIP 60129",
+    "name": "Zaniah",
     "constellationCode": "Vir",
     "constellationName": "Virgo",
     "magnitude": 3.89,
@@ -6124,7 +6124,7 @@
   },
   {
     "hipId": 76333,
-    "name": "HIP 76333",
+    "name": "Zubenelhakrabi",
     "constellationCode": "Lib",
     "constellationName": "Libra",
     "magnitude": 3.91,
@@ -6332,7 +6332,7 @@
   },
   {
     "hipId": 42911,
-    "name": "HIP 42911",
+    "name": "Asellus Australis",
     "constellationCode": "Cnc",
     "constellationName": "Cancer",
     "magnitude": 3.94,
@@ -6436,7 +6436,7 @@
   },
   {
     "hipId": 95241,
-    "name": "HIP 95241",
+    "name": "Arkab Prior",
     "constellationCode": "Sgr",
     "constellationName": "Sagittarius",
     "magnitude": 3.96,
@@ -6449,7 +6449,7 @@
   },
   {
     "hipId": 95347,
-    "name": "HIP 95347",
+    "name": "Rukbat",
     "constellationCode": "Sgr",
     "constellationName": "Sagittarius",
     "magnitude": 3.96,
@@ -6670,7 +6670,7 @@
   },
   {
     "hipId": 65477,
-    "name": "HIP 65477",
+    "name": "Alcor",
     "constellationCode": "UMa",
     "constellationName": "Ursa Major",
     "magnitude": 3.99,
@@ -6865,7 +6865,7 @@
   },
   {
     "hipId": 59199,
-    "name": "HIP 59199",
+    "name": "Alchiba",
     "constellationCode": "Crv",
     "constellationName": "Corvus",
     "magnitude": 4.02,
@@ -7242,7 +7242,7 @@
   },
   {
     "hipId": 69701,
-    "name": "HIP 69701",
+    "name": "Syrma",
     "constellationCode": "Vir",
     "constellationName": "Virgo",
     "magnitude": 4.07,
@@ -7372,7 +7372,7 @@
   },
   {
     "hipId": 53740,
-    "name": "HIP 53740",
+    "name": "Alkes",
     "constellationCode": "Crt",
     "constellationName": "Crater",
     "magnitude": 4.08,
@@ -7398,7 +7398,7 @@
   },
   {
     "hipId": 104139,
-    "name": "HIP 104139",
+    "name": "Dorsum",
     "constellationCode": "Cap",
     "constellationName": "Capricornus",
     "magnitude": 4.08,
@@ -7528,7 +7528,7 @@
   },
   {
     "hipId": 34045,
-    "name": "HIP 34045",
+    "name": "Muliphein",
     "constellationCode": "CMa",
     "constellationName": "Canis Major",
     "magnitude": 4.11,
@@ -8009,7 +8009,7 @@
   },
   {
     "hipId": 110003,
-    "name": "HIP 110003",
+    "name": "Ancha",
     "constellationCode": "Aqr",
     "constellationName": "Aquarius",
     "magnitude": 4.17,
@@ -8841,7 +8841,7 @@
   },
   {
     "hipId": 44066,
-    "name": "HIP 44066",
+    "name": "Acubens",
     "constellationCode": "Cnc",
     "constellationName": "Cancer",
     "magnitude": 4.26,
@@ -9439,7 +9439,7 @@
   },
   {
     "hipId": 75411,
-    "name": "HIP 75411",
+    "name": "Alkalurops",
     "constellationCode": "Boo",
     "constellationName": "Bootes",
     "magnitude": 4.31,
@@ -9894,7 +9894,7 @@
   },
   {
     "hipId": 14838,
-    "name": "HIP 14838",
+    "name": "Botein",
     "constellationCode": "Ari",
     "constellationName": "Aries",
     "magnitude": 4.35,
@@ -10609,7 +10609,7 @@
   },
   {
     "hipId": 85693,
-    "name": "HIP 85693",
+    "name": "Maasym",
     "constellationCode": "Her",
     "constellationName": "Hercules",
     "magnitude": 4.41,
@@ -12052,7 +12052,7 @@
   },
   {
     "hipId": 106723,
-    "name": "HIP 106723",
+    "name": "Castra",
     "constellationCode": "Cap",
     "constellationName": "Capricornus",
     "magnitude": 4.51,
@@ -12130,7 +12130,7 @@
   },
   {
     "hipId": 69974,
-    "name": "HIP 69974",
+    "name": "Khambalia",
     "constellationCode": "Vir",
     "constellationName": "Virgo",
     "magnitude": 4.52,
@@ -14028,7 +14028,7 @@
   },
   {
     "hipId": 42806,
-    "name": "HIP 42806",
+    "name": "Asellus Borealis",
     "constellationCode": "Cnc",
     "constellationName": "Cancer",
     "magnitude": 4.66,
@@ -14691,7 +14691,7 @@
   },
   {
     "hipId": 98066,
-    "name": "HIP 98066",
+    "name": "Terebellum",
     "constellationCode": "Sgr",
     "constellationName": "Sagittarius",
     "magnitude": 4.7,
@@ -15965,7 +15965,7 @@
   },
   {
     "hipId": 101027,
-    "name": "HIP 101027",
+    "name": "Bos",
     "constellationCode": "Cap",
     "constellationName": "Capricornus",
     "magnitude": 4.77,
@@ -17083,7 +17083,7 @@
   },
   {
     "hipId": 104019,
-    "name": "HIP 104019",
+    "name": "Armus",
     "constellationCode": "Cap",
     "constellationName": "Capricornus",
     "magnitude": 4.82,
@@ -22114,7 +22114,7 @@
   },
   {
     "hipId": 111710,
-    "name": "HIP 111710",
+    "name": "Situla",
     "constellationCode": "Aqr",
     "constellationName": "Aquarius",
     "magnitude": 5.04,
@@ -23128,7 +23128,7 @@
   },
   {
     "hipId": 100881,
-    "name": "HIP 100881",
+    "name": "Oculus",
     "constellationCode": "Cap",
     "constellationName": "Capricornus",
     "magnitude": 5.08,

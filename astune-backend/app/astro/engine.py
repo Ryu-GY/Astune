@@ -107,6 +107,10 @@ class AstronomyEngine:
         )
 
     @cached_property
+    def _hip_ids(self):
+        return np.array([item.record.hip_id for item in self._prepared_targets])
+
+    @cached_property
     def _magnitudes(self):
         return np.array([item.record.magnitude for item in self._prepared_targets])
 
@@ -170,7 +174,9 @@ class AstronomyEngine:
             altitudes, azimuths = np.asarray(alt.degrees), np.asarray(az.degrees)
             if not np.isfinite(altitudes).all() or not np.isfinite(azimuths).all():
                 raise ValueError("non-finite apparent coordinates")
-            visible = (altitudes > 0) & (self._magnitudes <= request.max_magnitude)
+            # Fainter stars with a recorded astrological nature join the bright ones when the caller lists them.
+            eligible = (self._magnitudes <= request.max_magnitude) | np.isin(self._hip_ids, request.extra_star_ids)
+            visible = (altitudes > 0) & eligible
             candidate_count = int(np.count_nonzero(visible))
             for index in np.flatnonzero(visible):
                 candidate = CandidateScore(

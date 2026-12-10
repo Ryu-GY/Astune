@@ -117,3 +117,15 @@ def test_full_bright_subset_preview():
     assert data["selected_star"]["magnitude"] <= 5.5
     assert data["metrics"]["altitude_deg"] > 81.5
     assert data["selected_constellation"]["code"]
+
+
+def test_extra_star_ids_add_fainter_recorded_stars():
+    if not get_settings().astro_ephemeris_abspath.exists():
+        pytest.skip("Run python -m app.astro.prepare_data for the real-data integration test")
+    body = {**BASE, "max_magnitude": 3.0}
+    plain = client.post("/api/v1/readings/preview", json=body).json()["data"]
+    assert plain["selected_star"]["id"] == 23015  # Hassaleh among stars of magnitude 3.0 or brighter.
+    extra = client.post("/api/v1/readings/preview", json={**body, "extra_star_ids": [23767, 23453]}).json()["data"]
+    assert extra["selected_star"]["id"] == 23767  # Haedus (magnitude 3.18) is nearer the zenith.
+    assert extra["astronomy_meta"]["candidate_count"] == plain["astronomy_meta"]["candidate_count"] + 2
+    assert client.post("/api/v1/readings/preview", json={**body, "extra_star_ids": [0]}).status_code == 400

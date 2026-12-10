@@ -5,6 +5,7 @@ import type { AstroResult } from "@/lib/readings/types";
 import { recordCalculation, traceStage } from "@/lib/utils/request-context";
 import { astronomyTransport } from "./transport";
 import { publicError, errorPolicy } from "@/lib/errors/error-policy";
+import { DEFAULT_READING_MAX_MAGNITUDE, recordedFaintStars } from "@/lib/readings/coverage";
 import { constellationNames } from "./constellations";
 
 const coreResponseSchema = z.object({
@@ -39,7 +40,8 @@ async function calculate(input: PreviewReadingInput, fetcher: typeof fetch): Pro
       body: JSON.stringify({
         birth_date: birthDate, birth_time_local: birthTime, timezone: input.timezone,
         location_name: input.locationName || "Coordinates", latitude: input.latitude,
-        longitude: input.longitude, dst_fold: input.dstFold, max_magnitude: input.maxMagnitude
+        longitude: input.longitude, dst_fold: input.dstFold, max_magnitude: input.maxMagnitude,
+        extra_star_ids: recordedFaintStars(input.maxMagnitude ?? DEFAULT_READING_MAX_MAGNITUDE)
       })
     });
   } catch {

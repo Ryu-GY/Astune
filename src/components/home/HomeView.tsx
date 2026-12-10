@@ -64,8 +64,8 @@ export function HomeView() {
     </section>
 
     <section className={styles.gallery} aria-labelledby="gallery-title">
-      <span className="eyebrow">177 BRIGHT STARS</span>
-      <h2 id="gallery-title">177개의 밝은 별 중 하나가 당신의 별이에요</h2>
+      <span className="eyebrow">247 STARS</span>
+      <h2 id="gallery-title">247개의 별 중 하나가 당신의 별이에요</h2>
       <ul>{gallery.map(item => <li key={item.star}>
         <Image src={`/images/constellations/${item.code}.webp`} alt={`${item.constellation} 일러스트`} width={240} height={240} sizes="160px" />
         <strong>{item.star}</strong><span>{item.constellation}</span>
