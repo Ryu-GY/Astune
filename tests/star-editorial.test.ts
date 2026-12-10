@@ -90,3 +90,11 @@ test("legacy reading entry point also resolves Capella by HIP, not by constellat
   assert.deepEqual(reading, buildReading({ ...star, constellationCode: "Ori", constellationName: "오리온자리" }));
   assert.equal(reading.career, interpret(astronomy(24608)).sections[3].content);
 });
+
+test("every star bright enough to be chosen at common settings shows a real name, not a HIP number", () => {
+  const bright = catalog.filter(s => s.magnitude <= 3);
+  assert.deepEqual(bright.filter(s => /^HIP \d+$/.test(s.name)).map(s => s.hipId), []);
+  assert.equal(new Set(bright.map(s => s.name)).size, bright.length);
+  assert.equal(catalog.find(s => s.hipId === 11767)?.name, "Polaris");
+  assert.equal(catalog.find(s => s.hipId === 67301)?.name, "Alkaid");
+});

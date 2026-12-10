@@ -3,7 +3,7 @@ from functools import cached_property, lru_cache
 import csv
 import json
 from threading import Lock
-from time import monotonic
+from time import monotonic, sleep
 import unicodedata
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -17,6 +17,8 @@ from app.schemas.location import LocationData, LocationRequest, ResolvedLocation
 from app.schemas.preview import PreviewRequest
 
 MANUAL_HINT = "위도·경도와 IANA 시간대를 직접 입력해 주세요."
+REMOTE_INTERVAL_SECONDS = 1.0
+REMOTE_QUEUE_SECONDS = 5.0
 
 
 def normalize_query(value: str) -> str:
@@ -32,9 +34,10 @@ def validate_timezone(value: str) -> str:
 
 
 class LocationResolver:
-    def __init__(self, settings: Settings, *, client=None, clock=monotonic):
+    def __init__(self, settings: Settings, *, client=None, clock=monotonic, sleeper=sleep):
         self.settings = settings
         self.clock = clock
+        self.sleeper = sleeper
         self.cache = TTLCache(settings.location_cache_size, settings.location_cache_ttl, clock)
         self.timezone_cache = TTLCache(settings.location_cache_size, settings.location_cache_ttl, clock)
         self.client = client or httpx.Client(
@@ -94,13 +97,18 @@ class LocationResolver:
         )[:10]
 
     def _external(self, query: str, country: str | None):
-        if not self._remote_lock.acquire(blocking=False):
+        # Upstream allows about one request per second: queue briefly instead of rejecting a near-simultaneous search.
+        if not self._remote_lock.acquire(timeout=REMOTE_QUEUE_SECONDS):
             raise AppException(code=ErrorCode.GEOCODER_RATE_LIMITED, message="잠시 후 다시 검색해 주세요.", status_code=429)
         try:
             now = self.clock()
+            wait = REMOTE_INTERVAL_SECONDS - (now - self._last_remote)
+            if wait > 0:
+                self.sleeper(wait)
+                now = self.clock()
             while self._daily_requests and self._daily_requests[0] <= now - 86400:
                 self._daily_requests.popleft()
-            if now - self._last_remote < 1.0 or len(self._daily_requests) >= 9500:
+            if len(self._daily_requests) >= 9500:
                 raise AppException(code=ErrorCode.GEOCODER_RATE_LIMITED, message="검색 요청이 많습니다. " + MANUAL_HINT, status_code=429)
             self._last_remote = now
             self._daily_requests.append(now)

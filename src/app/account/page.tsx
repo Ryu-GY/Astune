@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { AccountProfileCard } from "@/components/account/AccountProfileCard";
 import { AccountBirthProfiles } from "@/components/account/AccountBirthProfiles";
+
+export const metadata: Metadata = { title: "내 정보 — Astune" };
 
 export default function AccountPage() {
   return (

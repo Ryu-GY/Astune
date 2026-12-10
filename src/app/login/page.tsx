@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
 import { AccountAccess } from "@/components/auth/AccountAccess";
+
+export const metadata: Metadata = { title: "로그인 — Astune" };
+
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const query = await searchParams;
   const callbackURL = ["/account", "/me/readings", "/readings/preview", "/admin/rule-versions", "/horoscope"].includes(query.next || "") ? query.next! : "/account";

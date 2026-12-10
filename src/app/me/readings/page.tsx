@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import { AccountReadings } from "@/components/reading/AccountReadings";
+
+export const metadata: Metadata = { title: "내 리딩 — Astune" };
 
 export default function MyReadingsPage() {
   return <section>

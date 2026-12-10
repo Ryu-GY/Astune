@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { RuleManager } from "@/components/admin/RuleManager";
 import { requireAdminPage } from "@/lib/auth/page-guard";
+
+export const metadata: Metadata = { title: "규칙 버전 관리 — Astune" };
 
 export default async function AdminRuleVersionsPage() {
   await requireAdminPage("/admin/rule-versions");
