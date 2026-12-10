@@ -40,7 +40,7 @@ test("each star has substantive distinct explanations in all five sections, with
     assert.equal(result.sections.length, 5);
     for (const section of result.sections) {
       const label = `${star.hipId}/${section.type}`;
-      assert.equal(section.sourceRuleId, `ir_star_${star.hipId}_v3`, label);
+      assert.equal(section.sourceRuleId, `ir_star_${star.hipId}_v4`, label);
       assert.equal(section.sourceScope, "star", label);
       assert(section.content.length >= 400, label);
       assert.equal(section.content.split(/\n\s*\n/).length, 3, label);
@@ -97,4 +97,24 @@ test("every star bright enough to be chosen at common settings shows a real name
   assert.equal(new Set(bright.map(s => s.name)).size, bright.length);
   assert.equal(catalog.find(s => s.hipId === 11767)?.name, "Polaris");
   assert.equal(catalog.find(s => s.hipId === 67301)?.name, "Alkaid");
+});
+
+test("readings follow each star's traditional planetary nature, like the scores", async () => {
+  const { STAR_NATURES } = await import("../src/lib/readings/star-natures");
+  const { PLANET_DETAILS } = await import("../src/lib/readings/fixtures/planet-details");
+  let checked = 0;
+  for (const star of candidates) {
+    const nature = STAR_NATURES[star.hipId];
+    if (!nature) continue;
+    const [main, lesser] = nature.planets;
+    for (const section of interpret(astronomy(star.hipId)).sections) {
+      const [, second, third] = section.content.split("\n\n");
+      assert.equal(second, PLANET_DETAILS[main][section.type].main[0], `${star.hipId}/${section.type}`);
+      assert.equal(third, lesser ? PLANET_DETAILS[lesser][section.type].lesser : PLANET_DETAILS[main][section.type].main[1]);
+    }
+    checked++;
+  }
+  assert.equal(checked, 88);
+  const alkaid = interpret(astronomy(67301)).sections.find(s => s.type === "love")!.content;
+  assert.match(alkaid, /화성/);
 });
