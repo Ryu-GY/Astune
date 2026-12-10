@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent, type SetStateAction } from "react";
+import { SLOW_SERVER_NOTICE, useCalculationServerWarmup, useSlowNotice } from "@/lib/utils/server-warmup";
 import type { ApiResponse } from "@/types/api";
 import { countries, countryCodeFor, countryNameFor } from "@/lib/geocoding/countries";
 import styles from "./CitySearch.module.css";
@@ -25,6 +26,8 @@ export function CitySearch({ value, onChange, disabled = false }: {
   const [manualMode, setManualMode] = useState(false);
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
+  useCalculationServerWarmup();
+  const slowSearch = useSlowNotice(searching);
 
   function edit(field: "country" | "city", text: string) {
     pending.current?.abort();
@@ -113,7 +116,7 @@ export function CitySearch({ value, onChange, disabled = false }: {
       {searching ? "도시를 찾는 중…" : "도시 검색"}
     </button>
     <p className={styles.hint} id="city-search-hint">나라와 도시를 입력하고 검색 결과에서 선택해 주세요. 같은 이름이 있다면 시·군까지 입력해 보세요.</p>
-    <div role="status" aria-live="polite">{searching ? <p className="help">도시 위치를 확인하고 있어요.</p> : message ? <p className="help">{message}</p> : null}</div>
+    <div role="status" aria-live="polite">{searching ? <p className="help">{slowSearch ? SLOW_SERVER_NOTICE : "도시 위치를 확인하고 있어요."}</p> : message ? <p className="help">{message}</p> : null}</div>
     {error ? <p className="error" role="alert">{error}</p> : null}
     {candidates.length ? <ul className={styles.results} aria-label="도시 검색 결과">{candidates.map((item, index) =>
       <li key={`${item.latitude}:${item.longitude}:${index}`}><button type="button" onClick={() => select(item)} disabled={disabled}>

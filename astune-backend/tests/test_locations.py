@@ -93,9 +93,9 @@ def test_cache_expiry_capacity_and_single_flight():
     assert cache.get_or_create("failure", build)[1] is False
 
 
-def remote_resolver(handler, clock=lambda: 100.0):
+def remote_resolver(handler, clock=lambda: 100.0, sleeper=lambda seconds: None):
     settings = Settings(_env_file=None, GEOCODER_ENABLED=True)
-    return LocationResolver(settings, client=httpx.Client(transport=httpx.MockTransport(handler)), clock=clock)
+    return LocationResolver(settings, client=httpx.Client(transport=httpx.MockTransport(handler)), clock=clock, sleeper=sleeper)
 
 
 def test_external_is_explicit_cached_and_rate_limited():
@@ -105,7 +105,11 @@ def test_external_is_explicit_cached_and_rate_limited():
         calls.append(request)
         return httpx.Response(200, json={"results": [{"name": "Berlin", "latitude": 52.52, "longitude": 13.405,
             "timezone": "Europe/Berlin", "country_code": "DE", "country": "Germany"}]})
-    resolver = remote_resolver(handler, clock=lambda: now[0])
+    waits = []
+    def sleeper(seconds):
+        waits.append(seconds)
+        now[0] += seconds
+    resolver = remote_resolver(handler, clock=lambda: now[0], sleeper=sleeper)
     try:
         assert not resolver.search(LocationRequest(query="Berlin")).items
         assert calls == []
@@ -118,12 +122,15 @@ def test_external_is_explicit_cached_and_rate_limited():
         assert calls[0].url.params["countryCode"] == "DE"
         assert calls[0].url.params["language"] == "ko"
         assert "birth_date" not in str(calls[0].url)
-        with pytest.raises(AppException) as rate:
-            resolver.search(LocationRequest(query="Rome", allow_external=True))
-        assert rate.value.status_code == 429
-        now[0] += 1.1
+        # A search right after another waits out the upstream interval instead of failing.
+        now[0] += 0.25
         resolver.search(LocationRequest(query="Rome", allow_external=True))
+        assert waits == [pytest.approx(0.75)]
         assert len(calls) == 2
+        now[0] += 1.1
+        resolver.search(LocationRequest(query="Zzyzx", allow_external=True))
+        assert len(waits) == 1
+        assert len(calls) == 3
     finally:
         resolver.close()
 

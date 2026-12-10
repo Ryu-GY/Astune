@@ -10,6 +10,7 @@ import { CitySearch, type BirthLocation } from "./CitySearch";
 import { SavedBirthProfilePicker } from "./SavedBirthProfilePicker";
 import type { BirthProfile } from "@/types/birth-profile";
 import { countryCodeFor } from "@/lib/geocoding/countries";
+import { SLOW_SERVER_NOTICE, useSlowNotice } from "@/lib/utils/server-warmup";
 import { BirthTimeNotice } from "@/components/reading/BirthTimeNotice";
 import timeStyles from "@/components/reading/BirthTimeNotice.module.css";
 import { DEFAULT_READING_MAX_MAGNITUDE } from "@/lib/readings/coverage";
@@ -27,6 +28,7 @@ export function PreviewReadingForm({ birthProfileId }: { birthProfileId?: string
   const [result, setResult] = useState<ReadingPreviewResponse | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const slowLoading = useSlowNotice(loading);
   const resultRef = useRef<HTMLDivElement>(null);
 
   const useProfile = useCallback((profile: BirthProfile) => {
@@ -113,7 +115,7 @@ export function PreviewReadingForm({ birthProfileId }: { birthProfileId?: string
           </div></details>
           <button className="button find-star-button" type="submit">{loading ? <><span className="loading-star"><Icon name="star" /></span>그날의 하늘을 살펴보는 중</> : <>{birthTimeUnknown ? "참고 리딩 보기" : "나의 별 찾기"} <Icon name="arrow" /></>}</button>
         </fieldset>
-        <div className="form-feedback" aria-live="polite">{loading ? <p className="help">잠시만 기다려 주세요.</p> : null}{error ? <p className="error" role="alert">{error}</p> : null}</div>
+        <div className="form-feedback" aria-live="polite">{loading ? <p className="help">{slowLoading ? SLOW_SERVER_NOTICE : "잠시만 기다려 주세요."}</p> : null}{error ? <p className="error" role="alert">{error}</p> : null}</div>
         <p className="form-note">태어난 곳의 현지 시각을 입력해 주세요.</p>
         <div className="form-signature" aria-hidden="true"><span>SAME SKY, A BRIGHTER YOU</span><span className="fine-rule" /></div>
       </form>
