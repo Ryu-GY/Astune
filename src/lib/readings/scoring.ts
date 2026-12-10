@@ -53,7 +53,7 @@ function keywordLean(keywords: string[], dimension: ScoreDimension): number {
   return Math.min(total, MAX_KEYWORD_LEAN);
 }
 
-function toGrade(score: number): string {
+export function toGrade(score: number): string {
   if (score >= 90) return "S";
   if (score >= 80) return "A";
   if (score >= 70) return "B";

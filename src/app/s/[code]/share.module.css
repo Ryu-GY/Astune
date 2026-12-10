@@ -1,0 +1,10 @@
+.share { max-width: 560px; margin: 0 auto; padding: 48px 0; display: grid; gap: 16px; justify-items: center; text-align: center; }
+.share h1 { margin: 0; font-family: var(--display); font-size: clamp(3rem, 10vw, 4.5rem); font-weight: 500; }
+.constellation { margin: 0; color: var(--muted); }
+.scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; margin: 16px 0; }
+.scores div { border: 1px solid var(--border); padding: 14px 8px; display: grid; gap: 4px; }
+.scores dt { font-size: 0.9rem; color: var(--muted); }
+.scores dd { margin: 0; }
+.scores strong { font-size: 1.6rem; }
+.scores span { color: var(--gold); font-weight: 600; }
+@media (max-width: 480px) { .scores { grid-template-columns: repeat(2, 1fr); } }
