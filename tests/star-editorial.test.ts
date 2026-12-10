@@ -40,7 +40,7 @@ test("each star has substantive distinct explanations in all five sections, with
     assert.equal(result.sections.length, 5);
     for (const section of result.sections) {
       const label = `${star.hipId}/${section.type}`;
-      assert.equal(section.sourceRuleId, `ir_star_${star.hipId}_v6`, label);
+      assert.equal(section.sourceRuleId, `ir_star_${star.hipId}_v7`, label);
       assert.equal(section.sourceScope, "star", label);
       assert(section.content.length >= 400, label);
       assert.equal(section.content.split(/\n\s*\n/).length, 3, label);
