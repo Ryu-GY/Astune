@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { rememberMyStar } from "@/lib/horoscope/my-star";
 import Link from "next/link";
 import Image from "next/image";
 import { authClient } from "@/lib/auth/client";
@@ -32,6 +33,8 @@ export function ReadingCard({ data: initialData, accountSaved = false }: { data:
   const [saveProfile, setSaveProfile] = useState(false);
   const [profileLabel, setProfileLabel] = useState("");
   const scoreId = useId();
+  // Remember only the star number, so the daily horoscope can open on it later.
+  useEffect(() => { if (!data.input.birthTimeUnknown) rememberMyStar(data.zenithStar.hipId); }, [data.input.birthTimeUnknown, data.zenithStar.hipId]);
   const [saveError, setSaveError] = useState("");
   async function saveAccount() {
     setSaving(true); setSaveError("");
@@ -66,6 +69,7 @@ export function ReadingCard({ data: initialData, accountSaved = false }: { data:
     <div className="score-list">{data.interpretation.scores.map(score => <div className="score-item" key={score.dimension}><div><label htmlFor={scoreId + score.dimension}>{categories.find(item => item.type === score.dimension)?.title}</label><span>{score.score} / 100</span></div><meter id={scoreId + score.dimension} value={score.score} min={0} max={100}>{score.score}</meter></div>)}</div>
     <p className="help">{data.input.birthTimeUnknown ? "점수도 낮 12시 기준의 참고값이며 출생 시각에 따라 달라집니다. " : ""}점수는 전통 항성 점성술에서 이 별에 붙인 행성의 성질과 별의 밝기·높이로 매긴 상징적 지표입니다.</p>
     <ShareActions data={data} />
+    {!data.input.birthTimeUnknown ? <Link className="daily-link" href={`/horoscope?star=${data.zenithStar.hipId}`}><span>오늘의 운세</span><strong>{data.zenithStar.name}의 오늘 보기</strong><Icon name="arrow" /></Link> : null}
     <div className="result-actions">
       {isPending ? <p className="help" role="status">로그인 상태 확인 중</p> : session ? <>
         {!cloudSaved && !data.input.birthTimeUnknown ? <><label className="help"><input type="checkbox" checked={saveProfile} onChange={event => setSaveProfile(event.target.checked)} /> 출생 정보도 프로필로 저장하기</label>{saveProfile ? <label className="label">프로필 이름<input className="input" maxLength={80} value={profileLabel} onChange={event => setProfileLabel(event.target.value)} placeholder="예: 나의 출생 정보" /></label> : null}</> : null}
