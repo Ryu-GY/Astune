@@ -38,3 +38,28 @@
   .star img, .seal { width: 104px; height: 104px; }
   .star strong { font-size: 26px; }
 }
+.group { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.person { position: relative; }
+.remove { position: absolute; top: 10px; right: 12px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 12px; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+.remove:hover { color: var(--text); border-color: var(--muted); }
+.add { justify-self: start; }
+.share { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; border-top: 1px solid var(--border); padding-top: 20px; }
+.share p { flex-basis: 100%; text-align: center; margin: 0; }
+.groupStars { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; }
+.groupStars .star img { width: 88px; height: 88px; }
+.groupStars .star strong { font-size: 22px; }
+.groupLine { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.groupLine div { border: 1px solid var(--border); padding: 12px 16px; text-align: center; }
+.groupLine dt { color: var(--muted); font-size: 12px; }
+.groupLine dd { margin: 6px 0 0; font-family: var(--serif); font-size: 17px; color: var(--accent); word-break: keep-all; }
+.pairs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.pairs li { border-bottom: 1px solid var(--border); }
+.pairs summary { display: flex; align-items: center; gap: 12px; padding: 14px 4px; cursor: pointer; list-style: none; }
+.pairs summary::-webkit-details-marker { display: none; }
+.pairs summary span { flex: 1; font-family: var(--serif); font-size: 16px; }
+.pairs summary i { color: var(--gold); font-style: normal; margin: 0 4px; }
+.pairs summary b { font-family: var(--display); font-size: 24px; font-weight: 500; }
+.pairs summary em { font-style: normal; font-weight: 700; font-size: 12px; color: #fff; background: var(--accent); border-radius: 999px; width: 24px; height: 24px; display: inline-grid; place-items: center; }
+.pairs summary em[data-grade="S"], .pairs summary em[data-grade="A"] { background: var(--gold); }
+.pairs details[open] summary { color: var(--accent); }
+.pairs details .text { padding: 0 4px 18px; font-size: 14px; color: #586151; }

@@ -53,3 +53,32 @@ test("compatibility service reads both people and writes text for every relation
   await assert.rejects(compareCompatibility({ relation: "enemy", people: [person("1995"), person("1998")] }, calculate as never));
   await assert.rejects(compareCompatibility({ people: [person("1995")] }, calculate as never));
 });
+
+test("group compatibility reads every pair, averages them and names the warmest and hardest pair", async () => {
+  const stars: Record<string, [number, string, string]> = {
+    "1990": [65474, "Spica", "Vir"], "1991": [21421, "Aldebaran", "Tau"], "1992": [3419, "Diphda", "Cet"], "1993": [24608, "Capella", "Aur"],
+  };
+  const calculate = async (input: { birthAtLocal: string }) => {
+    const [id, name, code] = stars[input.birthAtLocal.slice(0, 4)];
+    return { astro: { selectedStar: { id, displayName: name, magnitude: 1 }, selectedConstellation: { code, nameKo: code },
+      metrics: { altitudeDeg: 80, azimuthDeg: 0, zenithDistanceDeg: 10 } } as AstroResult, astronomyMeta: {} as never };
+  };
+  const person = (year: string, name?: string) => ({ birthAtLocal: `${year}-05-05T15:00:00`, timezone: "Asia/Seoul",
+    latitude: 37.5665, longitude: 126.978, ...(name ? { name } : {}) });
+  const result = await compareCompatibility({ relation: "love", people: [person("1990"), person("1991", "준"), person("1992", "준"), person("1993")] }, calculate as never);
+  assert.deepEqual(result.people.map(p => p.label), ["나", "준", "준 (2)", "4번째 사람"]);
+  assert.equal(result.pairs.length, 6);
+  for (const relation of RELATIONS) {
+    const scores = result.pairs.map(pair => pair.results[relation].score);
+    const group = result.group[relation];
+    assert.equal(group.average, Math.round(scores.reduce((a, b) => a + b, 0) / scores.length));
+    assert.equal(result.pairs[group.best].results[relation].score, Math.max(...scores));
+    assert.equal(result.pairs[group.hardest].results[relation].score, Math.min(...scores));
+  }
+  // Aldebaran (Mars) and Diphda (Saturn) are the enemy pair.
+  const hardest = result.pairs[result.group.love.hardest];
+  assert.deepEqual([hardest.a, hardest.b], [1, 2]);
+  assert.match(hardest.results.love.paragraphs[0], /준의 별은 Aldebaran, 준 \(2\)의 별은 Diphda입니다/);
+  const people7 = Array.from({ length: 7 }, () => person("1990"));
+  await assert.rejects(compareCompatibility({ people: people7 }, calculate as never));
+});

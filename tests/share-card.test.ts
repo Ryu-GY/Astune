@@ -25,3 +25,16 @@ test("share card resolves the star, Korean constellation and grades", () => {
   assert.deepEqual(card.scores.map(s => `${s.label}${s.score}${s.grade}`), ["성향80A", "연애49D", "일98S", "재물57D"]);
   assert.ok(card.keywords.length > 0 && card.keywords.length <= 3);
 });
+
+test("a compatibility share code names only two stars and a relation, and the card follows from them", async () => {
+  const { compatCardFromCode, encodeCompatCode } = await import("../src/lib/share/compat-card");
+  const code = encodeCompatCode(65474, 21421, "love");
+  assert.equal(code, "65474-21421-love");
+  const card = compatCardFromCode(code)!;
+  assert.deepEqual(card.stars.map(s => s.name), ["Spica", "Aldebaran"]);
+  assert.equal(card.label, "연애");
+  assert.equal(card.scores.length, 4);
+  assert.equal(card.score, card.scores.find(s => s.relation === "love")!.score);
+  assert.match(card.paragraphs[0], /^한 사람의 별은 Spica, 다른 사람의 별은 Aldebaran입니다/);
+  for (const bad of ["65474-21421-enemy", "65474-1-love", "65474-love", "x-21421-love", "65474-21421-love-1"]) assert.equal(compatCardFromCode(bad), null, bad);
+});

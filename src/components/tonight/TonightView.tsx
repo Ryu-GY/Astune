@@ -8,6 +8,7 @@ import { CitySearch, type BirthLocation } from "@/components/forms/CitySearch";
 import { clock, compass, heightWords, stellariumAt } from "@/lib/astronomy/night-format";
 import type { StarNight } from "@/lib/astronomy/night-client";
 import { NightChart } from "./NightChart";
+import { OverheadNow } from "./OverheadNow";
 import styles from "./Tonight.module.css";
 
 type StarOption = { hipId: number; name: string; constellationKo: string };
@@ -99,6 +100,7 @@ export function TonightView({ stars, initialStar }: { stars: StarOption[]; initi
           )}
         </section>
       </div>
+      <OverheadNow place={place} />
     </div>
   );
 }
