@@ -8,6 +8,7 @@ const items: { href: string; label: string; icon: IconName; desktopOnly?: boolea
   { href: "/readings/preview", label: "별 찾기", icon: "star" },
   { href: "/compatibility", label: "궁합", icon: "heart" },
   { href: "/horoscope", label: "오늘의 운세", icon: "sun" },
+  { href: "/tonight", label: "오늘 밤 하늘", icon: "star", desktopOnly: true },
   { href: "/stars", label: "별 도감", icon: "book", desktopOnly: true },
   { href: "/me/readings", label: "내 리딩", icon: "book" },
 ];

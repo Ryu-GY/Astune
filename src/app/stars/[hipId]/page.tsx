@@ -45,6 +45,7 @@ export default async function StarPage({ params }: Props) {
     </section>)}
     <div className={styles.actions}>
       <Link className="button" href={`/horoscope?star=${star.hipId}`}>{star.name}의 오늘 운세</Link>
+      <Link className="button secondary" href={`/tonight?star=${star.hipId}`}>오늘 밤 이 별 보러 가기</Link>
       <Link className="button secondary" href="/readings/preview">나의 별 찾기</Link>
     </div>
     <nav className={styles.nav} aria-label="다른 별">

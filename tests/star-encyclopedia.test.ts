@@ -27,7 +27,7 @@ test("the encyclopedia lists every readable star, brightest first, each with its
 
 test("sitemap lists the public pages and all 247 star pages; robots keeps private areas out", () => {
   const urls = sitemap().map(entry => entry.url);
-  assert.equal(urls.length, 5 + 247);
+  assert.equal(urls.length, 6 + 247);
   assert.ok(urls.some(url => url.endsWith("/stars/23767")));
   assert.ok(!urls.some(url => /\/(api|admin|account|me|s)\//.test(url)));
   const rules = robots();

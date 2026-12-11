@@ -14,6 +14,8 @@ export const API_RATE_LIMITS: ReadonlyArray<readonly [prefix: string, rule: Rule
   // Location lookups may reach the external geocoder.
   ["/api/v1/locations", { limit: 30, windowMs: MINUTE }],
   ["/api/v1/horoscopes", { limit: 30, windowMs: MINUTE }],
+  // Each night view samples one star and the Sun 145 times on the calculation server.
+  ["/api/v1/stars/night", { limit: 20, windowMs: MINUTE }],
   ["/api/v1/admin", { limit: 60, windowMs: MINUTE }],
   ["/api/", { limit: 120, windowMs: MINUTE }],
 ];
