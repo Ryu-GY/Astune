@@ -41,14 +41,14 @@ export function createDailyHoroscope(input: unknown, now: Date = new Date()): Da
   const constellation = constellationNames(star.constellationCode);
 
   const opening = `오늘은 ${ruler.weekday}, ${ruler.name}의 날이에요. ${ruler.name}은 ${withObject(ruler.domain)} 맡아요.`;
-  const bondLine = !main ? `당신의 별 ${star.name}, 이 별은 옛 기록에 행성의 성질이 남지 않은 별이라, 오늘의 기운을 어느 쪽에도 치우치지 않고 담담하게 받아들이는 날이에요.`
-    : bond === "kin" ? `${star.name}도 ${ruler.name}의 별이라, 오늘은 당신 본래의 기운이 가장 자연스럽게 빛나는 날이에요.`
-    : bond === "friend" ? `${star.name}의 ${PLANET_KO[main]}과 오늘의 ${ruler.name}은 서로 돕는 사이라, 순풍을 타듯 일이 풀리기 쉬운 날이에요.`
-    : `${star.name}의 ${PLANET_KO[main]}과 오늘의 ${ruler.name}은 서로 맞서는 사이라, 평소보다 부딪힘이 생기기 쉬운 날이에요. 속도를 조금 늦추면 오히려 힘이 돼요.`;
+  const bondLine = !main ? `당신의 별 ${star.name}에는 옛 기록에 남은 행성의 성질이 없어요. 오늘의 기운에 크게 휘둘리지 않고 담담하게 지나가는 날이에요.`
+    : bond === "kin" ? `${star.name}도 ${ruler.name}의 별이라, 타고난 기운이 가장 편하게 드러나는 날이에요.`
+    : bond === "friend" ? `${star.name}의 ${PLANET_KO[main]}과 오늘의 ${ruler.name}은 서로 돕는 사이예요. 순풍을 탄 것처럼 일이 잘 풀리는 날이에요.`
+    : `${star.name}의 ${PLANET_KO[main]}과 오늘의 ${ruler.name}은 서로 맞서는 사이라 평소보다 부딪히기 쉬워요. 속도를 조금 늦추는 게 오히려 힘이 됩니다.`;
   const lesserBond = lesser ? dayBond(lesser, rulerId) : null;
-  const lesserLine = !lesser ? "" : lesserBond === "kin" ? ` 조금 섞인 ${PLANET_KO[lesser]}의 기운도 오늘의 행성과 같아 하루에 힘을 보태요.`
-    : lesserBond === "friend" ? ` 조금 섞인 ${PLANET_KO[lesser]}의 기운은 오늘과 잘 어울려 하루에 여유를 더해요.`
-    : ` 조금 섞인 ${PLANET_KO[lesser]}의 기운은 오늘과 살짝 어긋나, 작은 신경 쓰임이 생길 수 있어요.`;
+  const lesserLine = !lesser ? "" : lesserBond === "kin" ? ` 조금 섞인 ${PLANET_KO[lesser]}의 기운도 오늘의 행성과 같아서 힘을 보태 줘요.`
+    : lesserBond === "friend" ? ` 조금 섞인 ${PLANET_KO[lesser]}의 기운은 오늘과 잘 어울려 여유를 더해 줘요.`
+    : ` 조금 섞인 ${PLANET_KO[lesser]}의 기운은 오늘과 살짝 어긋나서 자잘하게 신경 쓰이는 일이 생길지도 몰라요.`;
 
   // Calendar days, not elapsed 24-hour periods in a user's local zone.
   const day = Math.floor(DateTime.fromISO(date, { zone: "UTC" }).toMillis() / 86400000);

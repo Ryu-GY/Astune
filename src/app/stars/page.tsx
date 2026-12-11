@@ -5,7 +5,7 @@ import styles from "@/components/stars/Stars.module.css";
 
 export const metadata: Metadata = {
   title: "별 도감 — Astune",
-  description: "Astune가 읽는 247개의 별. 별마다 옛 점성가들이 붙인 행성의 성질과 성향·연애·일·재물 이야기를 만나 보세요.",
+  description: "Astune이 읽는 247개의 별. 옛 점성가들이 별마다 붙인 행성의 성질과 성향·연애·일·재물 이야기를 모았어요.",
 };
 
 export default function StarsPage() {

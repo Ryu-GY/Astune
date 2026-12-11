@@ -18,7 +18,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "Astune — 당신의 별을 만나다",
-  description: "태어난 순간, 당신의 하늘 가장 높은 곳에 있던 별. 출생 시각과 장소로 나의 대표 별과 네 가지 이야기를 만나보세요.",
+  description: "태어난 날짜와 시각, 장소로 그 순간 머리 위에 있던 별을 찾고 성향·연애·일·재물 이야기를 읽어 보세요.",
   appleWebApp: { capable: true, title: "Astune", statusBarStyle: "default" },
   formatDetection: { telephone: false }
 };

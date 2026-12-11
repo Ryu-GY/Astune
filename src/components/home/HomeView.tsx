@@ -9,7 +9,7 @@ const services: { href: string; title: string; english: string; description: str
   { href: "/compatibility", title: "별 궁합", english: "TWO STARS", icon: "heart", art: "Lyr", cta: "궁합 보기",
     description: "두 사람의 별과 전통 행성의 우호 관계로 보는 연애·친구·가족·동료 궁합." },
   { href: "/horoscope", title: "오늘의 운세", english: "TODAY'S SKY", icon: "sun", art: "Leo", cta: "운세 보기",
-    description: "나의 별과 오늘을 다스리는 행성이 만나 매일 새롭게 전하는 오늘의 이야기." },
+    description: "나의 별과 오늘 요일을 맡은 행성으로 보는 하루. 매일 바뀌어요." },
   { href: "/tonight", title: "오늘 밤 하늘", english: "TONIGHT", icon: "star", art: "Ori", cta: "별 보러 가기",
     description: "나의 별이 오늘 밤 언제, 어느 쪽 하늘에, 얼마나 높이 뜨는지 알려 드려요." },
 ];
@@ -35,7 +35,7 @@ export function HomeView() {
       <div className={styles.heroText}>
         <div className="intro-kicker"><span>A SMALL STAR<br />A BRIGHTER YOU</span><span className="fine-rule" /></div>
         <h1>태어난 순간,<br /><span>당신의 별을 만나다.</span></h1>
-        <p>당신이 태어난 그 순간, 하늘 가장 높은 곳에서 빛나던 별이 있었어요. 그 별에 담긴 오래된 이야기로 나와 우리 사이를 읽어 보세요.</p>
+        <p>당신이 태어난 그 순간, 하늘 가장 높은 곳에서 빛나던 별이 있었어요. 옛 점성가들이 그 별에 붙여 둔 이야기로 나를, 그리고 우리 사이를 읽어 봐요.</p>
         <div className={styles.ctas}>
           <Link className="button" href="/readings/preview">나의 별 찾기 <Icon name="arrow" /></Link>
           <Link className="button secondary" href="/compatibility">별 궁합 보기</Link>
@@ -77,7 +77,7 @@ export function HomeView() {
 
     <section className="about-reading" aria-label="Astune 리딩 안내">
       <span className="eyebrow">A MOMENT WRITTEN IN THE STARS</span>
-      <p>태어난 순간의 하늘을 살펴보고,<br className="mobile-only" /> 나를 이해하는 작은 단서를 만나보세요.</p>
+      <p>태어난 순간의 하늘을 살펴보고,<br className="mobile-only" /> 나에 대한 작은 단서를 찾아보세요.</p>
       <Link className="button" href="/readings/preview">지금 나의 별 찾기</Link>
       <span>별의 위치는 천문 계산으로, 해석은 상징적 이야기로 전합니다.</span>
     </section>

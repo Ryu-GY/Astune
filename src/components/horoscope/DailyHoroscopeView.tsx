@@ -91,7 +91,7 @@ function HoroscopeExperience({ signedIn, stars, initialStar }: { signedIn: boole
     <header className={styles.heading}>
       <p className="eyebrow">A LITTLE LIGHT FOR TODAY</p>
       <h1>오늘의 운세</h1>
-      <p>나의 별과 오늘을 다스리는 행성이 만나 전하는 작은 힌트.</p>
+      <p>나의 별과 오늘 요일의 행성으로 보는 하루.</p>
     </header>
     <div className={styles.workspace}>
       <section className={styles.inputPanel} aria-label="운세를 볼 나의 별">
@@ -115,7 +115,7 @@ function HoroscopeExperience({ signedIn, stars, initialStar }: { signedIn: boole
       <section className={styles.resultPanel} aria-label="오늘의 별 운세" aria-busy={loading}>
         {loading ? <div className={styles.empty} role="status"><Icon name="sun" /><h2>오늘의 이야기를 준비하고 있어요.</h2><p>잠시만 기다려 주세요.</p></div>
           : result ? <FortuneResult result={result} />
-          : <div className={styles.empty}><span className={styles.emptyOrbit} aria-hidden="true">✦</span><p className="eyebrow">YOUR DAILY STAR</p><h2>오늘은 어떤 하루가<br />당신을 기다릴까요?</h2><p>나의 별을 고르면 오늘의 행성과 함께<br />종합 · 연애 · 일 · 금전 운세를 보여드려요.</p></div>}
+          : <div className={styles.empty}><span className={styles.emptyOrbit} aria-hidden="true">✦</span><p className="eyebrow">YOUR DAILY STAR</p><h2>오늘은<br />어떤 하루일까요?</h2><p>나의 별을 고르면 오늘의 행성과 함께<br />종합 · 연애 · 일 · 금전 운세를 보여드려요.</p></div>}
       </section>
     </div>
     <p className="sr-only" role="status">{result ? `${result.date} ${result.star.name}의 오늘의 운세를 불러왔어요.` : ""}</p>

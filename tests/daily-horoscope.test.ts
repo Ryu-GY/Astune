@@ -33,7 +33,7 @@ test("the daily reading follows the star's planet and the day's ruler", () => {
   assert.ok(deneb.summary.length > 80);
   const southern = createDailyHoroscope({ starId: 2021 }, TUE); // Beta Hydri, no traditional nature
   assert.equal(southern.bond, "neutral");
-  assert.match(southern.summary, /성질이 남지 않은 별/);
+  assert.match(southern.summary, /남은 행성의 성질이 없어요/);
   for (const text of [capella.summary, vega.summary, southern.summary]) assert.doesNotMatch(text, /[가-힣](을를|를을)|열기을|조화을|마무리을/);
 });
 
