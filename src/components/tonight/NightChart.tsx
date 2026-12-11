@@ -1,4 +1,3 @@
-import { clock } from "@/lib/astronomy/night-format";
 import type { StarNight } from "@/lib/astronomy/night-client";
 import styles from "./Tonight.module.css";
 
@@ -18,12 +17,10 @@ export function NightChart({ night }: { night: StarNight }) {
     if (alt < -12) { const last = dark.at(-1); if (last && last[1] === i - 1) last[1] = i; else dark.push([i, i]); }
   });
   const startMs = new Date(start).getTime();
-  const offset = start.slice(19).replace(/^\.\d+/, "");
-  const labelAt = (i: number) => {
-    const iso = new Date(startMs + i * stepMinutes * 60000 + parseOffset(offset)).toISOString();
-    return clock(iso);
-  };
-  const ticks = [0, 36, 72, 108, 144].filter(i => i < n);
+  // Label each tick with the real instant in the observer's zone, so a DST night reads correctly.
+  const format = new Intl.DateTimeFormat("en-GB", { timeZone: night.timezone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const labelAt = (i: number) => format.format(new Date(startMs + i * stepMinutes * 60000));
+  const ticks = [0, 36, 72, 108, n - 1].filter((i, k, all) => i >= 0 && i < n && all.indexOf(i) === k);
   const peak = star.indexOf(Math.max(...star));
   return (
     <figure className={styles.chart}>
@@ -40,10 +37,4 @@ export function NightChart({ night }: { night: StarNight }) {
       <figcaption>짙은 부분이 별이 보일 만큼 어두운 시간이에요. 선이 지평선 위에 있을 때 별이 떠 있어요.</figcaption>
     </figure>
   );
-}
-
-function parseOffset(offset: string): number {
-  const match = /^([+-])(\d{2}):(\d{2})$/.exec(offset);
-  if (!match) return 0;
-  return (match[1] === "-" ? -1 : 1) * (Number(match[2]) * 60 + Number(match[3])) * 60000;
 }

@@ -26,8 +26,9 @@ def night_times(local_date: date, zone: ZoneInfo) -> list[datetime]:
     """Local noon to the next local noon, every ten minutes, as aware datetimes (DST-safe via UTC steps)."""
     start = datetime.combine(local_date, time(12), tzinfo=zone)
     end = datetime.combine(local_date + timedelta(days=1), time(12), tzinfo=zone)
-    count = int((end - start).total_seconds() // (STEP_MINUTES * 60)) + 1
-    start_utc = start.astimezone(ZoneInfo("UTC"))
+    start_utc, end_utc = start.astimezone(ZoneInfo("UTC")), end.astimezone(ZoneInfo("UTC"))
+    # Subtract in UTC: aware datetimes sharing one zone subtract as wall clocks, which hides a DST hour.
+    count = int((end_utc - start_utc).total_seconds() // (STEP_MINUTES * 60)) + 1
     return [(start_utc + timedelta(minutes=STEP_MINUTES * i)).astimezone(zone) for i in range(count)]
 
 
@@ -62,12 +63,12 @@ def summarize(sample: NightSample) -> dict:
     if good.any():
         indices = np.flatnonzero(good)
         good_window = {"start": times[int(indices[0])], "end": times[int(indices[-1])]}
-    if alt.min() > 0:
-        status = "always_up"
-    elif alt.max() <= 0:
+    if alt.max() <= 0:
         status = "never_up"
     elif not dark.any():
         status = "no_darkness"
+    elif alt.min() > 0:
+        status = "always_up"
     elif best is None:
         status = "daytime_only"
     else:

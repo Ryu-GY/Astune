@@ -40,7 +40,7 @@ def test_circumpolar_never_up_and_daytime_cases():
     assert sirius_summer["status"] == "daytime_only"
     arctic = client.post("/api/v1/stars/night", json={"hip_id": 91262, "latitude": 78.2, "longitude": 15.6,
                                                      "timezone": "Arctic/Longyearbyen", "date": "2026-06-21"}).json()["data"]
-    assert arctic["status"] in ("no_darkness", "always_up")
+    assert arctic["status"] == "no_darkness"
 
 
 def test_bad_input():
@@ -48,3 +48,18 @@ def test_bad_input():
     assert night(hip_id=32349, timezone="Mars/Olympus").status_code == 422
     assert night(hip_id=32349, date="2099-01-01").status_code == 422
     assert night(hip_id=32349, latitude=91).status_code == 400
+
+
+def test_dst_days_have_23_and_25_hours_of_samples():
+    spring = client.post("/api/v1/stars/night", json={"hip_id": 32349, "latitude": 40.71, "longitude": -74.0,
+                                                      "timezone": "America/New_York", "date": "2026-03-07"}).json()["data"]
+    autumn = client.post("/api/v1/stars/night", json={"hip_id": 32349, "latitude": 40.71, "longitude": -74.0,
+                                                      "timezone": "America/New_York", "date": "2026-10-31"}).json()["data"]
+    assert len(spring["series"]["star_altitudes"]) == 23 * 6 + 1
+    assert len(autumn["series"]["star_altitudes"]) == 25 * 6 + 1
+
+
+def test_midnight_sun_is_reported_before_circumpolar():
+    data = client.post("/api/v1/stars/night", json={"hip_id": 91262, "latitude": 69.65, "longitude": 18.96,
+                                                    "timezone": "Europe/Oslo", "date": "2026-06-21"}).json()["data"]
+    assert data["status"] == "no_darkness" and data["best"] is None
