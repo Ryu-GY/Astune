@@ -43,7 +43,7 @@ function ReadingLibrary() {
       <h2 className="section-title">계정 리딩 {readings ? `· ${readings.total}개` : ""}</h2>
       {!readings && !error ? <p role="status">리딩을 불러오는 중이에요.</p> : null}
       {readings?.total === 0 ? <p className="help">아직 계정에 저장한 리딩이 없어요. 별을 찾은 뒤 ‘내 계정에 리딩 저장하기’를 눌러 주세요.</p> : null}
-      <div className="collection-grid">{readings?.items.map(entry => <article className="saved-item" key={entry.id}><button disabled={busy} onClick={() => open(entry.id)}><span className="eyebrow">{entry.birthTimeUnknown ? "시간 모름 · 참고 리딩" : "MY STAR JOURNAL"}</span><h3>{entry.zenithStarName}</h3><p>{entry.constellationName}</p><p>{entry.summary}</p><span className="saved-open">리딩 펼쳐보기 →</span></button></article>)}</div>
+      <div className="collection-grid">{readings?.items.map(entry => <article className="saved-item" key={entry.id}><button disabled={busy} onClick={() => open(entry.id)}><span className="eyebrow">{entry.birthTimeUnknown ? "시간 모름 · 참고 리딩" : "나의 별"}</span><h3>{entry.zenithStarName}</h3><p>{entry.constellationName}</p><p>{entry.summary}</p><span className="saved-open">리딩 펼쳐보기 →</span></button></article>)}</div>
       {readings && readings.total > 0 ? <Pagination page={page} total={readings.total} pageSize={12} onChange={setPage} busy={busy} /> : null}
       {busy ? <p role="status" className="help">리딩을 준비하는 중이에요.</p> : null}
     </>}

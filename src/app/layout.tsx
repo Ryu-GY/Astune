@@ -17,7 +17,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Astune — 당신의 별을 만나다",
+  title: "Astune · 태어난 순간, 나의 별",
   description: "태어난 날짜와 시각, 장소로 그 순간 머리 위에 있던 별을 찾고 성향·연애·일·재물 이야기를 읽어 보세요.",
   appleWebApp: { capable: true, title: "Astune", statusBarStyle: "default" },
   formatDetection: { telephone: false }
@@ -34,7 +34,7 @@ export default async function RootLayout({
         <a href="#main-content" className="skip-link">본문으로 바로가기</a>
         <SiteNavigation />
         <main id="main-content" className="container page">{children}</main>
-        <footer className="site-footer container"><Link href="/" className="footer-brand">Astune</Link><span className="footer-motto">MAY YOUR STAR ALWAYS SHINE</span><p>해석은 상징적 리딩입니다.</p><Icon name="star" /></footer>
+        <footer className="site-footer container"><Link href="/" className="footer-brand">Astune</Link><p>해석은 상징적 리딩입니다.</p><Icon name="star" /></footer>
       </body>
     </html>
   );

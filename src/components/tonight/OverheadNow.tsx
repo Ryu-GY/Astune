@@ -37,7 +37,6 @@ export function OverheadNow({ place }: { place: BirthLocation | null }) {
   return (
     <section className={styles.now} aria-live="polite">
       <div>
-        <p className="eyebrow">RIGHT ABOVE YOU</p>
         <h2>지금 이 순간, 내 머리 위의 별</h2>
         <p className={styles.note}>나의 별을 찾을 때와 같은 계산으로, 지금 {place ? place.locationName : "있는 곳"}에서 하늘 꼭대기에 가장 가까운 별을 찾아요.</p>
       </div>

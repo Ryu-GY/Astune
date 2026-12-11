@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Astune — 당신의 별을 만나다",
+    name: "Astune · 태어난 순간, 나의 별",
     short_name: "Astune",
     description: "태어난 순간 머리 위에 있던 나의 별을 찾아요.",
     lang: "ko",

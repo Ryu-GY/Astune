@@ -67,7 +67,6 @@ export function TonightView({ stars, initialStar }: { stars: StarOption[]; initi
   return (
     <div className={styles.page}>
       <header className={styles.heading}>
-        <p className="eyebrow">TONIGHT&apos;S SKY</p>
         <h1>오늘 밤, 나의 별 보러 가기</h1>
         <p>언제, 어느 쪽 하늘을, 얼마나 올려다보면 되는지 알려 드릴게요.</p>
       </header>
