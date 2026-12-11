@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type SetStateAction } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type SetStateAction, useId } from "react";
 import { SLOW_SERVER_NOTICE, useCalculationServerWarmup, useSlowNotice } from "@/lib/utils/server-warmup";
 import type { ApiResponse } from "@/types/api";
 import { countries, countryCodeFor, countryNameFor } from "@/lib/geocoding/countries";
@@ -16,6 +16,7 @@ export type BirthLocation = Pick<Candidate, "latitude" | "longitude" | "timezone
 export function CitySearch({ value, onChange, disabled = false }: {
   value: BirthLocation | null; onChange: (location: BirthLocation | null) => void; disabled?: boolean;
 }) {
+  const uid = useId();
   const [country, setCountry] = useState(() => value ? countryNameFor(value.countryCode) : "대한민국");
   const [query, setQuery] = useState(() => value?.locationName.split(/[,·]/)[0].trim() ?? "");
   const [candidates, setCandidates] = useState<Candidate[]>([]);
@@ -102,20 +103,20 @@ export function CitySearch({ value, onChange, disabled = false }: {
     }}>{manualMode ? "도시 이름으로 검색하기" : "지도에서 선택 · 좌표 직접 입력"}</button>
     {manualMode ? <ManualCityPicker onChange={onChange} disabled={disabled} /> : <>
     <div className={styles.fields}>
-      <div><label className="label" htmlFor="birth-country">나라</label>
-        <input className="input" id="birth-country" list="birth-countries" autoComplete="country-name" maxLength={80}
+      <div><label className="label" htmlFor={`${uid}-birth-country`}>나라</label>
+        <input className="input" id={`${uid}-birth-country`} list={`${uid}-birth-countries`} autoComplete="country-name" maxLength={80}
           value={country} onChange={event => edit("country", event.target.value)} onKeyDown={enter} disabled={disabled} />
-        <datalist id="birth-countries">{countries.map(item => <option key={item.code} value={item.name}>{item.englishName} · {item.code}</option>)}</datalist>
+        <datalist id={`${uid}-birth-countries`}>{countries.map(item => <option key={item.code} value={item.name}>{item.englishName} · {item.code}</option>)}</datalist>
       </div>
-      <div><label className="label" htmlFor="birth-city">도시 이름</label>
-        <input className="input" id="birth-city" autoComplete="address-level2" placeholder="예: 서울, 수원시, 오사카" maxLength={100}
-          value={query} onChange={event => edit("city", event.target.value)} onKeyDown={enter} disabled={disabled} aria-describedby="city-search-hint" />
+      <div><label className="label" htmlFor={`${uid}-birth-city`}>도시 이름</label>
+        <input className="input" id={`${uid}-birth-city`} autoComplete="address-level2" placeholder="예: 서울, 수원시, 오사카" maxLength={100}
+          value={query} onChange={event => edit("city", event.target.value)} onKeyDown={enter} disabled={disabled} aria-describedby={`${uid}-city-search-hint`} />
       </div>
     </div>
     <button className={styles.searchButton} type="button" onClick={() => void search()} disabled={disabled || searching}>
       {searching ? "도시를 찾는 중…" : "도시 검색"}
     </button>
-    <p className={styles.hint} id="city-search-hint">나라와 도시를 입력하고 검색 결과에서 선택해 주세요. 같은 이름이 있다면 시·군까지 입력해 보세요.</p>
+    <p className={styles.hint} id={`${uid}-city-search-hint`}>나라와 도시를 입력하고 검색 결과에서 선택해 주세요. 같은 이름이 있다면 시·군까지 입력해 보세요.</p>
     <div role="status" aria-live="polite">{searching ? <p className="help">{slowSearch ? SLOW_SERVER_NOTICE : "도시 위치를 확인하고 있어요."}</p> : message ? <p className="help">{message}</p> : null}</div>
     {error ? <p className="error" role="alert">{error}</p> : null}
     {candidates.length ? <ul className={styles.results} aria-label="도시 검색 결과">{candidates.map((item, index) =>

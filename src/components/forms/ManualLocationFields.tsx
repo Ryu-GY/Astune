@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useId } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import type { MapCoordinates } from "./LocationMap";
 import styles from "./LocationMap.module.css";
@@ -15,6 +15,7 @@ export type ManualLocation = { locationName: string; timezone: string; latitude:
 export function ManualLocationFields({ value, onChange, disabled = false }: {
   value: ManualLocation; onChange: Dispatch<SetStateAction<ManualLocation>>; disabled?: boolean;
 }) {
+  const uid = useId();
   const pending = useRef<AbortController | null>(null);
   const [message, setMessage] = useState("");
   useEffect(() => () => pending.current?.abort(), []);
@@ -59,12 +60,12 @@ export function ManualLocationFields({ value, onChange, disabled = false }: {
   return <div className={styles.fields}>
     <div inert={disabled}><LocationMap latitude={validPoint ? latitude : 37.5665} longitude={validPoint ? longitude : 126.978} onChoose={choose} /></div>
     <p className="help" role="status" aria-live="polite">{message}</p>
-    <div><label className="label" htmlFor="location-name">도시 이름</label><input id="location-name" className="input" required maxLength={120} value={value.locationName} onChange={event => edit("locationName", event.target.value)} /></div>
+    <div><label className="label" htmlFor={`${uid}-location-name`}>도시 이름</label><input id={`${uid}-location-name`} className="input" required maxLength={120} value={value.locationName} onChange={event => edit("locationName", event.target.value)} /></div>
     <div className={styles.coordinates}>
-      <div><label className="label" htmlFor="latitude">위도</label><input id="latitude" className="input" type="number" required min={-90} max={90} step="any" value={value.latitude} onChange={event => edit("latitude", event.target.value)} /></div>
-      <div><label className="label" htmlFor="longitude">경도</label><input id="longitude" className="input" type="number" required min={-180} max={180} step="any" value={value.longitude} onChange={event => edit("longitude", event.target.value)} /></div>
+      <div><label className="label" htmlFor={`${uid}-latitude`}>위도</label><input id={`${uid}-latitude`} className="input" type="number" required min={-90} max={90} step="any" value={value.latitude} onChange={event => edit("latitude", event.target.value)} /></div>
+      <div><label className="label" htmlFor={`${uid}-longitude`}>경도</label><input id={`${uid}-longitude`} className="input" type="number" required min={-180} max={180} step="any" value={value.longitude} onChange={event => edit("longitude", event.target.value)} /></div>
     </div>
     <button className={styles.centerButton} type="button" disabled={!validPoint || disabled} onClick={() => choose({latitude, longitude})}>입력한 좌표로 시간대 찾기</button>
-    <div><label className="label" htmlFor="timezone">시간대</label><input id="timezone" className="input" required placeholder="예: Asia/Seoul" value={value.timezone} onChange={event => edit("timezone", event.target.value)} /><p className="help">자동으로 찾은 시간대가 다르면 직접 수정해 주세요.</p></div>
+    <div><label className="label" htmlFor={`${uid}-timezone`}>시간대</label><input id={`${uid}-timezone`} className="input" required placeholder="예: Asia/Seoul" value={value.timezone} onChange={event => edit("timezone", event.target.value)} /><p className="help">자동으로 찾은 시간대가 다르면 직접 수정해 주세요.</p></div>
   </div>;
 }

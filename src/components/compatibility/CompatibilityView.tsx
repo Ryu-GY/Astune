@@ -16,9 +16,9 @@ const RELATIONS = [
 ] as const;
 type RelationId = (typeof RELATIONS)[number]["id"];
 
-type PersonForm = { id: number; name: string; birthDate: string; birthTime: string; timeUnknown: boolean; location: BirthLocation | null };
+type PersonForm = { id: number; name: string; birthDate: string; birthTime: string; timeUnknown: boolean; location: BirthLocation | null; dstFold: "" | "0" | "1"; askFold: boolean };
 let nextId = 0;
-const emptyPerson = (): PersonForm => ({ id: nextId++, name: "", birthDate: "2000-01-01", birthTime: "12:00", timeUnknown: false, location: null });
+const emptyPerson = (): PersonForm => ({ id: nextId++, name: "", birthDate: "2000-01-01", birthTime: "12:00", timeUnknown: false, location: null, dstFold: "", askFold: false });
 const MAX_PEOPLE = 6;
 const titleFor = (index: number, count: number) => index === 0 ? "나" : count === 2 ? "상대" : `${index + 1}번째 사람`;
 
@@ -38,6 +38,10 @@ function PersonFields({ title, value, onChange, idPrefix, onRemove }: {
         <input className="input" id={`${idPrefix}-time`} type="time" required={!value.timeUnknown} disabled={value.timeUnknown} value={value.timeUnknown ? "" : value.birthTime} onChange={event => set({ birthTime: event.target.value })} />
         <label className={styles.check}><input type="checkbox" checked={value.timeUnknown} onChange={event => set({ timeUnknown: event.target.checked })} />시간 모름</label></div>
     </div>
+    {value.askFold && !value.timeUnknown ? <div><label className="label" htmlFor={`${idPrefix}-fold`}>서머타임으로 두 번 있었던 시각</label>
+      <select className="select" id={`${idPrefix}-fold`} value={value.dstFold} onChange={event => set({ dstFold: event.target.value as PersonForm["dstFold"] })}>
+        <option value="">골라 주세요</option><option value="0">첫 번째 시각 (서머타임 중)</option><option value="1">두 번째 시각 (서머타임이 끝난 뒤)</option>
+      </select></div> : null}
     <CitySearch value={value.location} onChange={location => set({ location })} />
   </fieldset>;
 }
@@ -49,6 +53,7 @@ function body(person: PersonForm) {
     birthAtLocal: person.timeUnknown ? person.birthDate : `${person.birthDate}T${time}`, birthTimeUnknown: person.timeUnknown,
     locationName: person.location!.locationName, timezone: person.location!.timezone,
     latitude: person.location!.latitude, longitude: person.location!.longitude,
+    ...(!person.timeUnknown && person.dstFold !== "" ? { dstFold: Number(person.dstFold) } : {}),
   };
 }
 
@@ -73,6 +78,17 @@ export function CompatibilityView() {
       const response = await fetch("/api/v1/compatibility", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ relation, people: people.map(body) }) });
       const json = await response.json() as ApiResponse<CompatibilityResponse>;
+      const person = !json.success ? (json.error.details as { person?: number } | null)?.person : undefined;
+      if (!json.success && response.status < 500 && person !== undefined && people[person]) {
+        const who = people[person].name.trim() || titleFor(person, people.length);
+        if (json.error.code === "LOCAL_TIME_AMBIGUOUS") {
+          update(person, { ...people[person], askFold: true });
+          throw new Error(`${who}의 출생 시각은 서머타임이 끝나면서 하루에 두 번 있었던 시각이에요. ${who} 칸에 생긴 선택지에서 첫 번째와 두 번째 중 하나를 골라 주세요.`);
+        }
+        if (json.error.code === "LOCAL_TIME_NONEXISTENT") throw new Error(`${who}의 출생 시각은 서머타임이 시작되면서 건너뛴, 실제로는 없던 시각이에요. 날짜와 시각을 다시 확인해 주세요.`);
+        if (json.error.code === "BIRTH_DATE_IN_FUTURE") throw new Error(`${who}의 생년월일이 오늘보다 뒤예요. 날짜를 다시 확인해 주세요.`);
+        throw new Error(`${who}: ${json.error.message}`);
+      }
       if (!response.ok || !json.success) throw new Error(response.status >= 500
         ? "별을 찾는 서비스에 잠시 연결할 수 없어요. 잠시 후 다시 시도해 주세요."
         : !json.success ? json.error.message : "궁합을 보지 못했어요. 입력한 정보를 확인해 주세요.");

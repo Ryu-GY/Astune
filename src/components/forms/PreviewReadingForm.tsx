@@ -25,6 +25,7 @@ export function PreviewReadingForm({ birthProfileId }: { birthProfileId?: string
   const [name, setName] = useState("");
   const [maxMagnitude, setMaxMagnitude] = useState(String(DEFAULT_READING_MAX_MAGNITUDE));
   const [dstFold, setDstFold] = useState("");
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [result, setResult] = useState<ReadingPreviewResponse | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -77,6 +78,10 @@ export function PreviewReadingForm({ birthProfileId }: { birthProfileId?: string
         }),
       });
       const json = await response.json() as ApiResponse<Omit<ReadingPreviewResponse, "ok">>;
+      if (!json.success && json.error.code === "LOCAL_TIME_AMBIGUOUS") {
+        setAdvancedOpen(true);
+        throw new Error("서머타임이 끝나면서 이 시각이 하루에 두 번 있었어요. 세부 설정의 ‘서머타임으로 출생 시간이 겹치는 경우’에서 첫 번째와 두 번째 중 하나를 골라 주세요.");
+      }
       if (!response.ok || !json.success) {
         throw new Error(response.status >= 500
           ? "별을 찾는 서비스에 잠시 연결할 수 없어요. 잠시 후 다시 시도해 주세요."
@@ -108,7 +113,7 @@ export function PreviewReadingForm({ birthProfileId }: { birthProfileId?: string
           </div>
           {birthTimeUnknown ? <BirthTimeNotice /> : null}
           <CitySearch key={locationRevision} value={location} onChange={next => { setLocation(next); setResult(null); setError(""); setDstFold(""); setProfileMessage(""); }} disabled={loading} />
-          <details className="advanced-options"><summary>세부 설정 <span>이름 · 별의 밝기 · 서머타임</span></summary><div className="advanced-content">
+          <details className="advanced-options" open={advancedOpen} onToggle={event => setAdvancedOpen(event.currentTarget.open)}><summary>세부 설정 <span>이름 · 별의 밝기 · 서머타임</span></summary><div className="advanced-content">
             <div><label htmlFor="name" className="label">이름 <span className="optional">선택</span></label><input className="input" id="name" value={name} maxLength={50} onChange={event => setName(event.target.value)} placeholder="어떻게 불러드릴까요?" /></div>
             <div><label htmlFor="maxMagnitude" className="label">계산할 별의 최대 등급</label><input id="maxMagnitude" className="input" type="number" min="-2" max="5.5" step="0.1" required value={maxMagnitude} onChange={event => setMaxMagnitude(event.target.value)} /><p className="help">기본 3.0등급 · 3.0등급까지의 별 177개와 점성술 기록이 남은 어두운 별 70개, 모두 247개에 개별 해설이 있어요. 3.0보다 낮추면 그보다 밝은 별만, 높이면 해설이 준비되지 않은 별도 함께 계산해요.</p></div>
             <div><label htmlFor="dstFold" className="label">서머타임으로 출생 시간이 겹치는 경우</label><select className="select" id="dstFold" disabled={birthTimeUnknown} value={birthTimeUnknown ? "" : dstFold} onChange={event => setDstFold(event.target.value)}><option value="">해당 없음 / 확인 필요</option><option value="0">첫 번째 시각</option><option value="1">두 번째 시각</option></select></div>

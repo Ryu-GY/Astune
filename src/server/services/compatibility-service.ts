@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z, ZodError } from "zod";
 import { requestRepresentativeStar } from "@/lib/astronomy/core-client";
 import { constellationNames } from "@/lib/astronomy/constellations";
 import { analysePair, RELATIONS, RELATION_LABELS, type Relation } from "@/lib/compatibility/rules";
@@ -6,6 +6,21 @@ import { compatibilityText, PLANET_KO } from "@/lib/compatibility/texts";
 import { normalizePreviewInput } from "./preview-service";
 import { traceStage } from "@/lib/utils/request-context";
 import { toGrade } from "@/lib/readings/scoring";
+import { AppError } from "@/lib/errors/app-error";
+import { DomainError } from "@/lib/readings/errors";
+
+/** Re-throw an input or calculation error with the index of the person it concerns, so the form can point at them. */
+function forPerson(error: unknown, person: number): unknown {
+  if (error instanceof ZodError) {
+    const semantic = error.issues.find(issue => issue.code === "custom" && issue.params?.errorCode);
+    const code = semantic?.code === "custom" ? String(semantic.params?.errorCode) : "VALIDATION_ERROR";
+    return new AppError(error.message, { statusCode: 422, code, details: { fields: error.issues.map(issue => issue.path.join(".")), person } });
+  }
+  if (!(error instanceof AppError) && !(error instanceof DomainError)) return error;
+  const details = error.details && typeof error.details === "object" ? error.details : {};
+  const statusCode = error instanceof AppError ? error.statusCode : error.status;
+  return new AppError(error.message, { statusCode, code: error.code, details: { ...details, person } });
+}
 
 export const MAX_PEOPLE = 6;
 
@@ -37,8 +52,10 @@ export type CompatibilityResponse = {
  */
 export async function compareCompatibility(body: unknown, calculate = requestRepresentativeStar): Promise<CompatibilityResponse> {
   const request = requestSchema.parse(body);
-  const inputs = await traceStage("validation", () => request.people.map(person => normalizePreviewInput(person)));
-  const stars = await Promise.all(inputs.map(input => calculate(input)));
+  const inputs = await traceStage("validation", () => request.people.map((person, index) => {
+    try { return normalizePreviewInput(person); } catch (error) { throw forPerson(error, index); }
+  }));
+  const stars = await Promise.all(inputs.map((input, index) => calculate(input).catch(error => { throw forPerson(error, index); })));
   const people = inputs.map((input, index): CompatibilityPerson => {
     const { astro } = stars[index];
     const code = astro.selectedConstellation.code;
