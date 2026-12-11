@@ -3,11 +3,11 @@ import { STAR_READINGS } from "./star-readings";
 import { DEFAULT_TEMPLATES } from "../defaults";
 
 export const DEFAULT_RULE_VERSION: RuleVersion = {
-  id: "rv_builtin_2026q4_v9",
+  id: "rv_builtin_2026q4_v10",
   versionCode: "2026Q4_v10",
   status: "PUBLISHED",
   publishedAt: "2026-12-11T00:00:00Z",
-  note: "별 198개의 짧던 고유 첫 문단을 구체적인 장면으로 보강(섹션 첫 문단 80자 이상). 별 고유 첫 문단 + 행성 성질 2문단, 5영역 각 3문단.",
+  note: "행성 문단 문장을 별마다 다르게 조합하고 반복되던 끝맺음을 다듬음. 별 고유 첫 문단 + 행성 성질 2문단, 5영역 각 3문단.",
 };
 
 export const DEFAULT_INTERPRETATION_RULES: InterpretationRule[] = [
