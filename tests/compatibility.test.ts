@@ -82,3 +82,22 @@ test("group compatibility reads every pair, averages them and names the warmest 
   const people7 = Array.from({ length: 7 }, () => person("1990"));
   await assert.rejects(compareCompatibility({ people: people7 }, calculate as never));
 });
+
+test("an input or calculation error names the person it concerns by index", async () => {
+  const { AppError } = await import("../src/lib/errors/app-error");
+  const { publicError } = await import("../src/lib/errors/error-policy");
+  const calculate = async (input: { birthAtLocal: string }) => {
+    if (input.birthAtLocal.startsWith("2020")) throw new AppError("ambiguous", { statusCode: 422, code: "LOCAL_TIME_AMBIGUOUS", details: { availableFolds: [0, 1] } });
+    return { astro: { selectedStar: { id: 24608, displayName: "Capella", magnitude: 0.1 }, selectedConstellation: { code: "Aur", nameKo: "Aur" },
+      metrics: { altitudeDeg: 80, azimuthDeg: 0, zenithDistanceDeg: 10 } } as AstroResult, astronomyMeta: {} as never };
+  };
+  const person = (at: string) => ({ birthAtLocal: at, timezone: "America/New_York", latitude: 40.7, longitude: -74, locationName: "NY" });
+  await assert.rejects(compareCompatibility({ people: [person("1995-05-05T15:00:00"), person("1990-01-01T09:00:00"), person("2020-11-01T01:30:00")] }, calculate as never),
+    (error: InstanceType<typeof AppError>) => {
+      assert.equal(error.code, "LOCAL_TIME_AMBIGUOUS");
+      assert.deepEqual(publicError(error.code, error.details).error.details, { availableFolds: [0, 1], person: 2 });
+      return true;
+    });
+  await assert.rejects(compareCompatibility({ people: [person("1995-05-05T15:00:00"), person("2999-01-01T09:00:00")] }, calculate as never),
+    (error: InstanceType<typeof AppError>) => error.code === "BIRTH_DATE_IN_FUTURE" && (error.details as { person: number }).person === 1);
+});

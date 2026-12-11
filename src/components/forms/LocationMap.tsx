@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useId } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import styles from "./LocationMap.module.css";
@@ -10,6 +10,7 @@ export type MapCoordinates = { latitude: number; longitude: number };
 export default function LocationMap({ latitude, longitude, onChoose }: MapCoordinates & {
   onChoose: (point: MapCoordinates) => void;
 }) {
+  const uid = useId();
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markerRef = useRef<L.Marker | null>(null);
@@ -62,8 +63,8 @@ export default function LocationMap({ latitude, longitude, onChoose }: MapCoordi
   }, [latitude, longitude]);
 
   return <div className={styles.picker}>
-    <p className={styles.help} id="map-help">지도를 확대해 태어난 곳을 누르세요. 위도·경도와 시간대를 함께 채워요.</p>
-    <div ref={container} className={styles.map} role="region" aria-label="출생 위치 선택 지도" aria-describedby="map-help" />
+    <p className={styles.help} id={`${uid}-map-help`}>지도를 확대해 태어난 곳을 누르세요. 위도·경도와 시간대를 함께 채워요.</p>
+    <div ref={container} className={styles.map} role="region" aria-label="출생 위치 선택 지도" aria-describedby={`${uid}-map-help`} />
     <div className={styles.tools}>
       <button type="button" className={styles.centerButton} onClick={() => {
         const center = mapRef.current?.getCenter().wrap();
