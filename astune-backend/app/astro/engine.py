@@ -226,3 +226,36 @@ class AstronomyEngine:
                 calculated_at_utc=resolved.utc_dt.isoformat(),
             ),
         )
+
+    @cached_property
+    def _target_index(self) -> dict[int, int]:
+        return {item.record.hip_id: index for index, item in enumerate(self._prepared_targets)}
+
+    def sample_night(self, hip_id: int, latitude: float, longitude: float, timezone_name: str, local_date):
+        """Altitude of one star and of the Sun every ten minutes from local noon to the next noon."""
+        from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+        from skyfield.api import Star, wgs84
+        from skyfield.errors import EphemerisRangeError
+        from app.astro.night import NightSample, night_times
+
+        index = self._target_index.get(hip_id)
+        if index is None:
+            raise AstuneError(ErrorCode.STAR_NOT_FOUND, "star is not in the catalog")
+        try:
+            zone = ZoneInfo(timezone_name)
+        except (ZoneInfoNotFoundError, ValueError) as exc:
+            raise AstuneError(ErrorCode.TIMEZONE_NOT_FOUND, "unknown timezone") from exc
+        record = self._prepared_targets[index].record
+        star = Star(ra_hours=record.ra_hours, dec_degrees=record.dec_degrees, ra_mas_per_year=record.ra_mas_per_year,
+                    dec_mas_per_year=record.dec_mas_per_year, parallax_mas=record.parallax_mas,
+                    epoch=1721045.0 + record.epoch_year * 365.25)
+        times = night_times(local_date, zone)
+        try:
+            t = self._timescale.from_datetimes(times)
+            observer = (self._earth + wgs84.latlon(latitude, longitude)).at(t)
+            star_alt, star_az, _ = observer.observe(star).apparent().altaz()
+            sun_alt, _, _ = observer.observe(self._ephemeris["sun"]).apparent().altaz()
+        except EphemerisRangeError as exc:
+            raise AstuneError(ErrorCode.EPHEMERIS_OUT_OF_RANGE, "date is outside the ephemeris date range") from exc
+        return record, NightSample(times=times, star_altitudes=np.asarray(star_alt.degrees),
+                                   star_azimuths=np.asarray(star_az.degrees), sun_altitudes=np.asarray(sun_alt.degrees))
