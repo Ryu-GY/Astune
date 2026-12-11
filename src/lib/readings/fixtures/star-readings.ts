@@ -42,7 +42,7 @@ function withTraditionalNature(reading: StarReading): StarReading {
   if (!nature) return reading;
   const templates = Object.fromEntries(Object.entries(reading.templates).map(([section, text]) => {
     const opening = text.split("\n\n")[0];
-    return [section, [opening, ...planetParagraphs(nature.planets, section as SectionType)].join("\n\n")];
+    return [section, [opening, ...planetParagraphs(nature.planets, section as SectionType, reading.hipId)].join("\n\n")];
   })) as Required<RuleTemplates>;
   return { ...reading, templates };
 }

@@ -1,5 +1,6 @@
 import type { SectionType } from "../types";
 import type { Planet } from "../star-natures";
+import { PLANET_VARIANTS } from "./planet-variants";
 
 /*
  * Paragraphs written from the traditional significations of each planet, so a star's reading follows the same
@@ -197,9 +198,35 @@ export const PLANET_DETAILS: Record<Planet, Record<SectionType, PlanetSection>> 
   },
 };
 
-/** The two paragraphs that follow a star's own opening, chosen by its traditional nature. */
-export function planetParagraphs(planets: [Planet] | [Planet, Planet], section: SectionType): [string, string] {
+/** Split a paragraph into sentences; PLANET_VARIANTS keeps one alternative per sentence in this order. */
+export function planetSentences(paragraph: string): string[] {
+  return paragraph.split(/(?<=[.?!])\s+/);
+}
+
+function pick(seed: number, key: string): boolean {
+  let hash = 2166136261 ^ seed;
+  for (const char of key) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+  hash ^= hash >>> 16; hash = Math.imul(hash, 0x85ebca6b);
+  hash ^= hash >>> 13; hash = Math.imul(hash, 0xc2b2ae35);
+  hash ^= hash >>> 16;
+  return (hash >>> 31) === 1;
+}
+
+function varied(paragraph: string, alternatives: string[], seed: number | undefined, key: string): string {
+  if (seed === undefined) return paragraph;
+  return planetSentences(paragraph).map((sentence, index) => pick(seed, `${key}:${index}`) ? alternatives[index] : sentence).join(" ");
+}
+
+/**
+ * The two paragraphs that follow a star's own opening, chosen by its traditional nature.
+ * With a seed (the star's HIP id) each sentence takes either its original or its alternative wording,
+ * so stars that share a planet do not repeat the same paragraph word for word.
+ */
+export function planetParagraphs(planets: [Planet] | [Planet, Planet], section: SectionType, seed?: number): [string, string] {
   const [main, lesser] = planets;
   const detail = PLANET_DETAILS[main][section];
-  return lesser ? [detail.main[0], PLANET_DETAILS[lesser][section].lesser] : detail.main;
+  const variant = PLANET_VARIANTS[main][section];
+  const first = varied(detail.main[0], variant.main[0], seed, `${main}:${section}:0`);
+  if (lesser) return [first, varied(PLANET_DETAILS[lesser][section].lesser, PLANET_VARIANTS[lesser][section].lesser, seed, `${lesser}:${section}:l`)];
+  return [first, varied(detail.main[1], variant.main[1], seed, `${main}:${section}:1`)];
 }
