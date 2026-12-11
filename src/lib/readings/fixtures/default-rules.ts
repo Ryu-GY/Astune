@@ -4,7 +4,7 @@ import { DEFAULT_TEMPLATES } from "../defaults";
 
 export const DEFAULT_RULE_VERSION: RuleVersion = {
   id: "rv_builtin_2026q4_v9",
-  versionCode: "2026Q4_v9",
+  versionCode: "2026Q4_v10",
   status: "PUBLISHED",
   publishedAt: "2026-12-11T00:00:00Z",
   note: "별 198개의 짧던 고유 첫 문단을 구체적인 장면으로 보강(섹션 첫 문단 80자 이상). 별 고유 첫 문단 + 행성 성질 2문단, 5영역 각 3문단.",

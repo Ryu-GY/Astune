@@ -101,16 +101,14 @@ test("every star bright enough to be chosen at common settings shows a real name
 
 test("readings follow each star's traditional planetary nature, like the scores", async () => {
   const { STAR_NATURES } = await import("../src/lib/readings/star-natures");
-  const { PLANET_DETAILS } = await import("../src/lib/readings/fixtures/planet-details");
+  const { planetParagraphs } = await import("../src/lib/readings/fixtures/planet-details");
   let checked = 0;
   for (const star of candidates) {
     const nature = STAR_NATURES[star.hipId];
     if (!nature) continue;
-    const [main, lesser] = nature.planets;
     for (const section of interpret(astronomy(star.hipId)).sections) {
       const [, second, third] = section.content.split("\n\n");
-      assert.equal(second, PLANET_DETAILS[main][section.type].main[0], `${star.hipId}/${section.type}`);
-      assert.equal(third, lesser ? PLANET_DETAILS[lesser][section.type].lesser : PLANET_DETAILS[main][section.type].main[1]);
+      assert.deepEqual([second, third], planetParagraphs(nature.planets, section.type, star.hipId), `${star.hipId}/${section.type}`);
     }
     checked++;
   }
@@ -129,4 +127,23 @@ test("recorded faint stars join the candidates only when the limit reaches the d
   assert.equal(getBrightStarCatalog(2.5).length, 93);
   assert.deepEqual(recordedFaintStars(2), []);
   assert.equal(getBrightStarCatalog(4).filter(s => s.magnitude > 4).length, faint.filter(id => catalog.find(s => s.hipId === id)!.magnitude > 4).length);
+});
+
+test("each planet paragraph has one alternative per sentence, and stars sharing a planet do not repeat it word for word", async () => {
+  const { PLANET_DETAILS, planetSentences, planetParagraphs } = await import("../src/lib/readings/fixtures/planet-details");
+  const { PLANET_VARIANTS } = await import("../src/lib/readings/fixtures/planet-variants");
+  const { STAR_NATURES } = await import("../src/lib/readings/star-natures");
+  for (const [planet, sections] of Object.entries(PLANET_DETAILS)) {
+    for (const [section, detail] of Object.entries(sections)) {
+      const variant = PLANET_VARIANTS[planet as keyof typeof PLANET_VARIANTS][section as keyof typeof sections];
+      assert.equal(variant.main[0].length, planetSentences(detail.main[0]).length, `${planet}/${section}/main0`);
+      assert.equal(variant.main[1].length, planetSentences(detail.main[1]).length, `${planet}/${section}/main1`);
+      assert.equal(variant.lesser.length, planetSentences(detail.lesser).length, `${planet}/${section}/lesser`);
+    }
+  }
+  const saturnOpenings = Object.entries(STAR_NATURES).filter(([, nature]) => nature.planets[0] === "saturn")
+    .map(([hipId, nature]) => planetParagraphs(nature.planets, "overview", Number(hipId))[0]);
+  const counts = new Map<string, number>();
+  for (const text of saturnOpenings) counts.set(text, (counts.get(text) ?? 0) + 1);
+  assert.ok(Math.max(...counts.values()) <= 8, `most repeated saturn paragraph appears ${Math.max(...counts.values())} times`);
 });
