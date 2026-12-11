@@ -129,7 +129,7 @@ function FortuneResult({ result }: { result: DailyHoroscope }) {
     <div className={styles.topline}><time dateTime={result.date}>{year}년 {Number(month)}월 {Number(day)}일 {result.ruler.weekday}</time><span>{result.ruler.name}의 날 · 한국 시간 기준</span></div>
     <div className={styles.sign}>
       <span className={styles.glyph} aria-hidden="true">{result.star.illustrationSrc ? <Image src={result.star.illustrationSrc} alt="" width={100} height={100} /> : "✦"}</span>
-      <div><p className="eyebrow">{result.star.constellationKo}</p><h2>{result.star.name}</h2><p>{result.star.planetsKo.length ? `${result.star.planetsKo.join("·")}의 별` : "행성 기록이 없는 남쪽 하늘의 별"} <span>· 오늘은 {result.mood}</span></p></div>
+      <div><p className="eyebrow">{result.star.constellationKo}</p><h2>{result.star.name}</h2><p>{result.star.planetsKo.length ? `${result.star.planetsKo.join("·")}의 별` : "행성 기록이 없는 남쪽 하늘의 별"} <span><i aria-hidden="true">· </i>오늘은 {result.mood}</span></p></div>
     </div>
     <section className={styles.overview} aria-label="종합 운세">
       <span className={styles.keyword}>오늘의 키워드 · {result.keyword}</span>
