@@ -10,6 +10,8 @@ const services: { href: string; title: string; english: string; description: str
     description: "두 사람의 별과 전통 행성의 우호 관계로 보는 연애·친구·가족·동료 궁합." },
   { href: "/horoscope", title: "오늘의 운세", english: "TODAY'S SKY", icon: "sun", art: "Leo", cta: "운세 보기",
     description: "나의 별과 오늘을 다스리는 행성이 만나 매일 새롭게 전하는 오늘의 이야기." },
+  { href: "/tonight", title: "오늘 밤 하늘", english: "TONIGHT", icon: "star", art: "Ori", cta: "별 보러 가기",
+    description: "나의 별이 오늘 밤 언제, 어느 쪽 하늘에, 얼마나 높이 뜨는지 알려 드려요." },
 ];
 
 const steps = [

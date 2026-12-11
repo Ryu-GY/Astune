@@ -120,9 +120,9 @@ function NightResult({ night, place, constellation }: { night: StarNight; place:
       {heightWords(best.altitudeDeg)}({Math.round(best.altitudeDeg)}°)를 올려다보세요.
     </>
   ) : night.status === "never_up" ? (
-    <>{night.starName}은 남쪽(또는 북쪽) 하늘 너무 낮은 곳에 있어서 이 위도에서는 지평선 위로 올라오지 않아요. 더 남쪽(북쪽) 지역에서 만날 수 있어요.</>
+    <>이 별은 {place.latitude >= 0 ? "남쪽" : "북쪽"} 하늘 아주 낮은 곳을 지나서, 이 위도에서는 지평선 위로 올라오지 않아요. 더 {place.latitude >= 0 ? "남쪽" : "북쪽"} 지역에 가면 만날 수 있어요.</>
   ) : night.status === "daytime_only" ? (
-    <>{night.starName}은 지금 태양과 같은 쪽 하늘에 있어서 해가 떠 있는 동안에만 지평선 위에 있어요. 몇 달 뒤 밤하늘로 돌아와요.</>
+    <>이 별은 요즘 태양과 같은 쪽 하늘에 있어서 해가 떠 있는 동안에만 지평선 위에 있어요. 몇 달 뒤 밤하늘로 돌아와요.</>
   ) : (
     <>백야 무렵이라 별이 보일 만큼 하늘이 어두워지지 않아요.</>
   );
@@ -136,9 +136,9 @@ function NightResult({ night, place, constellation }: { night: StarNight; place:
       ) : null}
       <NightChart night={night} />
       <dl className={styles.facts}>
-        <div><dt>뜨는 시각</dt><dd>{night.status === "always_up" ? "지지 않음" : clock(night.rise)}</dd></div>
-        <div><dt>가장 높이</dt><dd>{clock(night.highest.time)} · {compass(night.highest.azimuthDeg)} {Math.round(night.highest.altitudeDeg)}°</dd></div>
-        <div><dt>지는 시각</dt><dd>{night.status === "always_up" ? "지지 않음" : clock(night.set)}</dd></div>
+        <div><dt>뜨는 시각</dt><dd>{night.status === "always_up" ? "지지 않음" : night.status === "never_up" ? "뜨지 않음" : clock(night.rise)}</dd></div>
+        <div><dt>가장 높이</dt><dd>{night.status === "never_up" ? "지평선 위로 오르지 않음" : `${clock(night.highest.time)} · ${compass(night.highest.azimuthDeg)} ${Math.round(night.highest.altitudeDeg)}°`}</dd></div>
+        <div><dt>지는 시각</dt><dd>{night.status === "always_up" ? "지지 않음" : night.status === "never_up" ? "—" : clock(night.set)}</dd></div>
         <div><dt>밤하늘이 어두운 시간</dt><dd>{night.darkStart ? `${clock(night.darkStart)} – ${clock(night.darkEnd)}` : "—"}</dd></div>
       </dl>
       <div className={styles.actions}>
