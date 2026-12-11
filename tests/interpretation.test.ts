@@ -22,7 +22,7 @@ const repository = new InMemoryRuleRepository(DEFAULT_RULE_VERSION, DEFAULT_INTE
 test("all five sections come from the selected star with stable scores", async () => {
   const result = await new PreviewReadingService(repository).generate({ input, astro });
   assert.equal(result.sections.length, 5);
-  assert(result.sections.every(s => s.sourceRuleId === "ir_star_27989_v8" && s.sourceScope === "star"));
+  assert(result.sections.every(s => s.sourceRuleId === "ir_star_27989_v9" && s.sourceScope === "star"));
   assert.equal(result.scores.length, 4);
   assert(result.scores.every(s => s.score >= 0 && s.score <= 100));
   assert(!result.sections.some(s => /\{\w+\}/.test(s.content)));

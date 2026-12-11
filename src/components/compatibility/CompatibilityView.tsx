@@ -18,7 +18,7 @@ type RelationId = (typeof RELATIONS)[number]["id"];
 
 type PersonForm = { id: number; name: string; birthDate: string; birthTime: string; timeUnknown: boolean; location: BirthLocation | null; dstFold: "" | "0" | "1"; askFold: boolean };
 let nextId = 0;
-const emptyPerson = (): PersonForm => ({ id: nextId++, name: "", birthDate: "2000-01-01", birthTime: "12:00", timeUnknown: false, location: null, dstFold: "", askFold: false });
+const emptyPerson = (): PersonForm => ({ id: nextId++, name: "", birthDate: "", birthTime: "", timeUnknown: false, location: null, dstFold: "", askFold: false });
 const MAX_PEOPLE = 6;
 const titleFor = (index: number, count: number) => index === 0 ? "나" : count === 2 ? "상대" : `${index + 1}번째 사람`;
 

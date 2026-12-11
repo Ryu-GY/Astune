@@ -13,9 +13,14 @@ type Candidate = {
 };
 export type BirthLocation = Pick<Candidate, "latitude" | "longitude" | "timezone" | "countryCode"> & { locationName: string };
 
-export function CitySearch({ value, onChange, disabled = false }: {
+export function CitySearch({ value, onChange, disabled = false, purpose = "birth" }: {
   value: BirthLocation | null; onChange: (location: BirthLocation | null) => void; disabled?: boolean;
+  /** Whose place this is: where someone was born, or where they are now. */
+  purpose?: "birth" | "here";
 }) {
+  const words = purpose === "here"
+    ? { title: "지금 있는 도시", pick: "있는 도시를", selected: "선택한 위치" }
+    : { title: "태어난 도시", pick: "태어난 도시를", selected: "선택한 출생지" };
   const uid = useId();
   const [country, setCountry] = useState(() => value ? countryNameFor(value.countryCode) : "대한민국");
   const [query, setQuery] = useState(() => value?.locationName.split(/[,·]/)[0].trim() ?? "");
@@ -70,7 +75,8 @@ export function CitySearch({ value, onChange, disabled = false }: {
       }
       setCandidates(body.data.candidates);
       setAttribution(body.data.candidates.some(item => item.source === "geocoder"));
-      setMessage(body.data.candidates.length ? `${body.data.candidates.length}곳을 찾았어요. 태어난 도시를 선택해 주세요.`
+      if (body.data.candidates.length === 1) { select(body.data.candidates[0]); return; }
+      setMessage(body.data.candidates.length ? `${body.data.candidates.length}곳을 찾았어요. ${words.pick} 선택해 주세요.`
         : "검색 결과가 없어요. 나라를 확인하거나 도시 이름을 한글·영문으로 바꿔 검색해 주세요.");
     } catch (caught) {
       if (!controller.signal.aborted) setError(caught instanceof Error && !["TypeError", "TimeoutError", "SyntaxError"].includes(caught.name)
@@ -95,12 +101,7 @@ export function CitySearch({ value, onChange, disabled = false }: {
   }
 
   return <div className={styles.root} aria-busy={searching}>
-    <p className={styles.title}>태어난 도시</p>
-    <button className="text-button" type="button" disabled={disabled} aria-pressed={manualMode} onClick={() => {
-      pending.current?.abort(); pending.current = null;
-      setSearching(false); setCandidates([]); setMessage(""); setError(""); setAttribution(false);
-      onChange(null); setManualMode(previous => !previous);
-    }}>{manualMode ? "도시 이름으로 검색하기" : "지도에서 선택 · 좌표 직접 입력"}</button>
+    <p className={styles.title}>{words.title}</p>
     {manualMode ? <ManualCityPicker onChange={onChange} disabled={disabled} /> : <>
     <div className={styles.fields}>
       <div><label className="label" htmlFor={`${uid}-birth-country`}>나라</label>
@@ -126,13 +127,18 @@ export function CitySearch({ value, onChange, disabled = false }: {
         <span className={styles.choose}>선택</span>
       </button></li>)}</ul> : null}
     {value ? <div className={styles.selected} role="status">
-      <span className={styles.selectedLabel}>선택한 출생지</span>
+      <span className={styles.selectedLabel}>{words.selected}</span>
       <strong>{value.locationName}</strong>
       <span>{countryNameFor(value.countryCode)} · {value.timezone}</span>
       <p>이 도시의 좌표와 시간대가 자동 적용되었어요.</p>
     </div> : null}
     {attribution ? <p className={styles.attribution}>위치 정보: <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noreferrer">Open-Meteo</a> / <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a></p> : null}
     </>}
+    <button className="text-button" type="button" disabled={disabled} aria-pressed={manualMode} onClick={() => {
+      pending.current?.abort(); pending.current = null;
+      setSearching(false); setCandidates([]); setMessage(""); setError(""); setAttribution(false);
+      onChange(null); setManualMode(previous => !previous);
+    }}>{manualMode ? "도시 이름으로 검색하기" : "도시가 안 나오면 지도에서 선택하기"}</button>
   </div>;
 }
 

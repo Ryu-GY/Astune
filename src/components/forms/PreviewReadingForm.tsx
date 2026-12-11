@@ -14,10 +14,11 @@ import { SLOW_SERVER_NOTICE, useSlowNotice } from "@/lib/utils/server-warmup";
 import { BirthTimeNotice } from "@/components/reading/BirthTimeNotice";
 import timeStyles from "@/components/reading/BirthTimeNotice.module.css";
 import { DEFAULT_READING_MAX_MAGNITUDE } from "@/lib/readings/coverage";
+import { takePendingInput } from "@/lib/readings/pending-input";
 
 export function PreviewReadingForm({ birthProfileId }: { birthProfileId?: string }) {
-  const [birthDate, setBirthDate] = useState("2000-01-01");
-  const [birthTime, setBirthTime] = useState("00:00");
+  const [birthDate, setBirthDate] = useState("");
+  const [birthTime, setBirthTime] = useState("");
   const [birthTimeUnknown, setBirthTimeUnknown] = useState(false);
   const [location, setLocation] = useState<BirthLocation | null>(null);
   const [locationRevision, setLocationRevision] = useState(0);
@@ -45,6 +46,13 @@ export function PreviewReadingForm({ birthProfileId }: { birthProfileId?: string
     setResult(null); setError("");
     setProfileMessage(`‘${profile.label}’의 출생 시각과 위치를 불러왔어요. 아래에서 바로 별을 찾아보세요.`);
   }, []);
+
+  useEffect(() => {
+    const pending = takePendingInput();
+    if (!pending) return;
+    useProfile({ id: "", label: "", input: pending });
+    setProfileMessage("로그인 전에 입력한 출생 정보를 불러왔어요. ‘나의 별 찾기’를 누르면 결과를 다시 볼 수 있어요.");
+  }, [useProfile]);
 
   useEffect(() => {
     if (result) {
@@ -109,7 +117,7 @@ export function PreviewReadingForm({ birthProfileId }: { birthProfileId?: string
           {profileMessage ? <p className="help" role="status">{profileMessage}</p> : null}
           <div className="birth-fields">
             <div><label className="label" htmlFor="birth-date">생년월일</label><input className="input" id="birth-date" type="date" required value={birthDate} onChange={event => setBirthDate(event.target.value)} /></div>
-            <div><label className="label" htmlFor="birth-time">태어난 시간</label><input className="input" id="birth-time" type="time" step="1" required={!birthTimeUnknown} disabled={birthTimeUnknown} value={birthTimeUnknown ? "" : birthTime} onChange={event => setBirthTime(event.target.value)} /><label className={timeStyles.option}><input type="checkbox" checked={birthTimeUnknown} onChange={event => { setBirthTimeUnknown(event.target.checked); setResult(null); setError(""); }} />태어난 시간 모름</label></div>
+            <div><label className="label" htmlFor="birth-time">태어난 시간</label><input className="input" id="birth-time" type="time" required={!birthTimeUnknown} disabled={birthTimeUnknown} value={birthTimeUnknown ? "" : birthTime} onChange={event => setBirthTime(event.target.value)} /><label className={timeStyles.option}><input type="checkbox" checked={birthTimeUnknown} onChange={event => { setBirthTimeUnknown(event.target.checked); setResult(null); setError(""); }} />태어난 시간 모름</label></div>
           </div>
           {birthTimeUnknown ? <BirthTimeNotice /> : null}
           <CitySearch key={locationRevision} value={location} onChange={next => { setLocation(next); setResult(null); setError(""); setDstFold(""); setProfileMessage(""); }} disabled={loading} />

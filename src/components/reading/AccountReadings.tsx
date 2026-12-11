@@ -11,7 +11,7 @@ type Entry = { id: string; zenithStarName: string; constellationName: string; su
 export function AccountReadings() {
   const { data: session, isPending } = authClient.useSession();
   if (isPending) return <p role="status" className="help">리딩을 불러오는 중이에요.</p>;
-  if (!session) return <div className="account-intro"><p className="help">저장한 리딩을 확인하려면 로그인해 주세요.</p><Link className="button secondary" href="/login?next=/me/readings">로그인</Link></div>;
+  if (!session) return <div className="account-intro"><p className="help">저장한 리딩을 보려면 로그인해 주세요. 아직 리딩이 없다면 별부터 찾아보세요.</p><Link className="button" href="/login?next=/me/readings">로그인</Link> <Link className="button secondary" href="/readings/preview">나의 별 찾기</Link></div>;
   return <ReadingLibrary key={session.user.id} />;
 }
 function ReadingLibrary() {
