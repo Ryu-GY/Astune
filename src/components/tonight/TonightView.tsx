@@ -75,15 +75,14 @@ export function TonightView({ stars, initialStar }: { stars: StarOption[]; initi
         <form className={styles.inputPanel} onSubmit={event => { event.preventDefault(); if (starId && place) void look(starId, place); }}>
           <label className={styles.field}>
             <span>보러 갈 별</span>
-            <select value={starId ?? ""} onChange={event => { setStarId(Number(event.target.value) || null); setNight(null); }} disabled={loading}>
+            <select className="select" value={starId ?? ""} onChange={event => { setStarId(Number(event.target.value) || null); setNight(null); }} disabled={loading}>
               <option value="">별을 고르세요</option>
               {stars.map(item => <option key={item.hipId} value={item.hipId}>{item.name} · {item.constellationKo}</option>)}
             </select>
           </label>
           <p className={styles.note}>내 별을 모르면 <Link href="/readings/preview">나의 별 찾기</Link>에서 먼저 찾아보세요.</p>
           <div className={styles.field}>
-            <span>지금 있는 곳</span>
-            <CitySearch key={placeRevision} value={place} onChange={next => { setPlace(next); setNight(null); }} disabled={loading} />
+            <CitySearch key={placeRevision} purpose="here" value={place} onChange={next => { setPlace(next); setNight(null); }} disabled={loading} />
           </div>
           <button className={`button ${styles.submit}`} type="submit" disabled={!starId || !place || loading}>
             {loading ? "밤하늘을 계산하는 중…" : "오늘 밤 하늘 보기"}

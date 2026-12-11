@@ -14,7 +14,7 @@ export function StarIndex({ stars }: { stars: StarEntry[] }) {
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     return stars.filter(star => (!planet || star.planetsKo[0] === planet)
-      && (!q || [star.name, star.constellationKo, star.constellationEn, ...star.keywords].some(text => text.toLowerCase().includes(q))));
+      && (!q || [star.name, ...star.namesKo, star.constellationKo, star.constellationEn, ...star.keywords].some(text => text.toLowerCase().includes(q))));
   }, [stars, query, planet]);
   return <>
     <div className={styles.filters}>

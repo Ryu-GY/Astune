@@ -33,7 +33,7 @@ export default function LocationMap({ latitude, longitude, onChoose }: MapCoordi
       maxZoom: 18, keepBuffer: 1,
     }).on("tileerror", () => setTileError(true)).addTo(map);
     const marker = L.marker([initial.latitude, initial.longitude], {
-      draggable: true, title: "선택한 출생 위치", alt: "선택한 출생 위치",
+      draggable: true, title: "선택한 위치", alt: "선택한 위치",
       icon: L.divIcon({ className: styles.marker, html: "<span></span>", iconSize: [26, 26], iconAnchor: [13, 13] }),
     }).addTo(map);
     markerRef.current = marker;
@@ -63,8 +63,8 @@ export default function LocationMap({ latitude, longitude, onChoose }: MapCoordi
   }, [latitude, longitude]);
 
   return <div className={styles.picker}>
-    <p className={styles.help} id={`${uid}-map-help`}>지도를 확대해 태어난 곳을 누르세요. 위도·경도와 시간대를 함께 채워요.</p>
-    <div ref={container} className={styles.map} role="region" aria-label="출생 위치 선택 지도" aria-describedby={`${uid}-map-help`} />
+    <p className={styles.help} id={`${uid}-map-help`}>지도를 확대해 위치를 누르세요. 위도·경도와 시간대를 함께 채워요.</p>
+    <div ref={container} className={styles.map} role="region" aria-label="위치 선택 지도" aria-describedby={`${uid}-map-help`} />
     <div className={styles.tools}>
       <button type="button" className={styles.centerButton} onClick={() => {
         const center = mapRef.current?.getCenter().wrap();

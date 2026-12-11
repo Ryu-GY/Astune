@@ -1,5 +1,6 @@
 "use client";
 
+import { savePendingInput } from "@/lib/readings/pending-input";
 import { useEffect, useId, useState } from "react";
 import { rememberMyStar } from "@/lib/horoscope/my-star";
 import Link from "next/link";
@@ -62,7 +63,7 @@ export function ReadingCard({ data: initialData, accountSaved = false }: { data:
       <div className="keyword-list">{data.reading.keywords.map(keyword => <span key={keyword}>{keyword}</span>)}</div>
     </header>
     <p className="result-summary">{data.reading.summary}</p>
-    <section className="reading-overview" aria-label="총평 상세"><h3>당신의 별이 들려주는 이야기</h3>{data.interpretation.sections.find(section => section.type === "overview")?.content.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</section>
+    <section className="reading-overview" aria-label="총평 상세"><h3>당신의 별이 들려주는 이야기</h3>{overviewParagraphs(data.interpretation.sections.find(section => section.type === "overview")?.content ?? "", data.reading.summary).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</section>
     <div className="reading-accordion">
       {categories.map(category => <details className="reading-section" key={category.type} open={category.type === "personality"}><summary><Icon name={category.icon} /><strong>{category.title}</strong></summary>{(data.interpretation.sections.find(section => section.type === category.type)?.content || (category.type !== "personality" ? data.reading[category.type] : "")).split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</details>)}
     </div>
@@ -75,7 +76,7 @@ export function ReadingCard({ data: initialData, accountSaved = false }: { data:
       {isPending ? <p className="help" role="status">로그인 상태 확인 중</p> : session ? <>
         {!cloudSaved && !data.input.birthTimeUnknown ? <><label className="help"><input type="checkbox" checked={saveProfile} onChange={event => setSaveProfile(event.target.checked)} /> 출생 정보도 프로필로 저장하기</label>{saveProfile ? <label className="label">프로필 이름<input className="input" maxLength={80} value={profileLabel} onChange={event => setProfileLabel(event.target.value)} placeholder="예: 나의 출생 정보" /></label> : null}</> : null}
         <button className="button" onClick={saveAccount} disabled={saving || cloudSaved}>{cloudSaved ? "계정에 저장했어요" : saving ? "계정에 저장 중" : "내 계정에 리딩 저장하기"}</button>
-      </> : <><p className="help">게스트의 리딩과 출생 정보는 저장되지 않아요. 새로고침하거나 페이지를 떠나면 결과가 사라집니다.</p><Link className="button" href="/login?next=/readings/preview">Google 로그인 후 리딩 저장하기</Link><p className="help">로그인 후 출생 정보를 다시 입력해 주세요.</p></>}
+      </> : <><p className="help">게스트의 리딩과 출생 정보는 저장되지 않아요. 새로고침하거나 페이지를 떠나면 결과가 사라집니다.</p><Link className="button" href="/login?next=/readings/preview" onClick={() => savePendingInput(data.input)}>Google 로그인 후 리딩 저장하기</Link><p className="help">로그인하고 돌아오면 입력한 출생 정보를 그대로 불러와요.</p></>}
       {saveError ? <p className="error" role="alert">{saveError}</p> : null}
     </div>
     <section className={styles.sky} aria-label="그날의 하늘">
@@ -88,4 +89,11 @@ export function ReadingCard({ data: initialData, accountSaved = false }: { data:
     </section>
     <details className="result-details"><summary>계산 정보 확인하기</summary><dl className="kv"><dt>출생 장소</dt><dd>{data.input.locationName || data.input.latitude + ", " + data.input.longitude}</dd><dt>{data.input.birthTimeUnknown ? "계산 기준 시각" : "현지 시각"}</dt><dd>{data.input.birthAtLocal.replace("T", " ")} ({data.input.timezone}){data.input.birthTimeUnknown ? " · 실제 출생 시각이 아닙니다" : ""}</dd><dt>{data.input.birthTimeUnknown ? "참고 별" : "대표 별"}</dt><dd>{data.zenithStar.name} · HIP {data.zenithStar.hipId}</dd><dt>별자리</dt><dd>{constellationName}{constellation ? ` · ${constellation.nameEn}` : ""}</dd><dt>천정 거리</dt><dd>{data.zenithStar.zenithDistanceDeg.toFixed(2)}°</dd><dt>밝기 등급</dt><dd>{data.zenithStar.magnitude}</dd><dt>계산 기준</dt><dd>{data.astronomyMeta.sourceLabel} · {data.astronomyMeta.engineName}</dd></dl></details>
   </article>;
+}
+
+/** The summary above is the overview's first sentence; don't print it twice. */
+function overviewParagraphs(content: string, summary: string) {
+  const paragraphs = content.split(/\n\s*\n/);
+  if (summary && paragraphs[0]?.startsWith(summary)) paragraphs[0] = paragraphs[0].slice(summary.length).trim();
+  return paragraphs.filter(Boolean);
 }

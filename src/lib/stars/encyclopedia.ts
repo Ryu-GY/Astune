@@ -3,11 +3,14 @@ import { constellationNames } from "@/lib/astronomy/constellations";
 import { STAR_READINGS } from "@/lib/readings/fixtures/star-readings";
 import { STAR_NATURES } from "@/lib/readings/star-natures";
 import { PLANET_KO } from "@/lib/compatibility/texts";
+import { KOREAN_STAR_NAMES } from "./korean-names";
 
 export type StarEntry = {
   hipId: number; name: string; magnitude: number;
   constellationCode: string; constellationKo: string; constellationEn: string; illustrationSrc: string | null;
   planetsKo: string[]; keywords: string[];
+  /** Korean spellings for search; empty for most stars. */
+  namesKo: string[];
 };
 export type StarSection = { type: "overview" | "personality" | "love" | "career" | "money"; title: string; paragraphs: string[] };
 
@@ -23,6 +26,7 @@ export function starEntries(): StarEntry[] {
       constellationEn: names?.nameEn ?? "", illustrationSrc: names?.illustrationSrc ?? null,
       planetsKo: (STAR_NATURES[star.hipId]?.planets ?? []).map(planet => PLANET_KO[planet]),
       keywords: STAR_READINGS.find(item => item.hipId === star.hipId)?.keywords ?? [],
+      namesKo: KOREAN_STAR_NAMES[star.name] ?? [],
     };
   }).sort((a, b) => a.magnitude - b.magnitude);
 }
