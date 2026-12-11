@@ -8,6 +8,7 @@ export const SHARE_LABELS: Record<ShareDimension, string> = { personality: "ì„±í
 
 export type ShareCard = {
   code: string;
+  hipId: number;
   starName: string;
   constellationKo: string;
   constellationCode: string;
@@ -24,6 +25,7 @@ export function shareCardFromCode(code: string): ShareCard | null {
   if (!star) return null;
   return {
     code,
+    hipId: star.hipId,
     starName: star.name,
     constellationKo: constellationNames(star.constellationCode)?.nameKo ?? star.constellationName,
     constellationCode: star.constellationCode,

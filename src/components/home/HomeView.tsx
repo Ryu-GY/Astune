@@ -19,12 +19,12 @@ const steps = [
 ];
 
 const gallery = [
-  { star: "Sirius", constellation: "큰개자리", code: "CMa" },
-  { star: "Vega", constellation: "거문고자리", code: "Lyr" },
-  { star: "Capella", constellation: "마차부자리", code: "Aur" },
-  { star: "Arcturus", constellation: "목동자리", code: "Boo" },
-  { star: "Spica", constellation: "처녀자리", code: "Vir" },
-  { star: "Altair", constellation: "독수리자리", code: "Aql" },
+  { hipId: 32349, star: "Sirius", constellation: "큰개자리", code: "CMa" },
+  { hipId: 91262, star: "Vega", constellation: "거문고자리", code: "Lyr" },
+  { hipId: 24608, star: "Capella", constellation: "마차부자리", code: "Aur" },
+  { hipId: 69673, star: "Arcturus", constellation: "목동자리", code: "Boo" },
+  { hipId: 65474, star: "Spica", constellation: "처녀자리", code: "Vir" },
+  { hipId: 97649, star: "Altair", constellation: "독수리자리", code: "Aql" },
 ];
 
 export function HomeView() {
@@ -66,10 +66,11 @@ export function HomeView() {
     <section className={styles.gallery} aria-labelledby="gallery-title">
       <span className="eyebrow">247 STARS</span>
       <h2 id="gallery-title">247개의 별 중 하나가 당신의 별이에요</h2>
-      <ul>{gallery.map(item => <li key={item.star}>
+      <ul>{gallery.map(item => <li key={item.star}><Link href={`/stars/${item.hipId}`}>
         <Image src={`/images/constellations/${item.code}.webp`} alt={`${item.constellation} 일러스트`} width={240} height={240} sizes="160px" />
         <strong>{item.star}</strong><span>{item.constellation}</span>
-      </li>)}</ul>
+      </Link></li>)}</ul>
+      <Link className="button secondary" href="/stars">별 도감에서 247개 모두 보기</Link>
     </section>
 
     <section className="about-reading" aria-label="Astune 리딩 안내">

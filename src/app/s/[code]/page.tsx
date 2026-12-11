@@ -27,5 +27,6 @@ export default async function SharePage({ params }: Props) {
     </dl>
     <p className="help">친구가 공유한 Astune 별 카드예요. 출생 정보는 담겨 있지 않아요.</p>
     <Link className="button" href="/readings/preview">나의 별 찾기</Link>
+    <Link className="button secondary" href={`/stars/${card.hipId}`}>{card.starName} 이야기 읽기</Link>
   </section>;
 }
