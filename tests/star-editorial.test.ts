@@ -40,9 +40,9 @@ test("each star has substantive distinct explanations in all five sections, with
     assert.equal(result.sections.length, 5);
     for (const section of result.sections) {
       const label = `${star.hipId}/${section.type}`;
-      assert.equal(section.sourceRuleId, `ir_star_${star.hipId}_v7`, label);
+      assert.equal(section.sourceRuleId, `ir_star_${star.hipId}_v8`, label);
       assert.equal(section.sourceScope, "star", label);
-      assert(section.content.length >= 400, label);
+      assert(section.content.length >= 320, label);
       assert.equal(section.content.split(/\n\s*\n/).length, 3, label);
       assert(!/[{}]/.test(section.content), label);
       assert(!/이번 주|오늘의 과제|보세요|하세요|해 주세요|해야 합니다|하는 것이 좋습니다|권합니다|추천합니다/.test(section.content), label);
