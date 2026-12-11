@@ -34,7 +34,7 @@ export default async function RootLayout({
         <a href="#main-content" className="skip-link">본문으로 바로가기</a>
         <SiteNavigation />
         <main id="main-content" className="container page">{children}</main>
-        <footer className="site-footer container"><Link href="/" className="footer-brand">Astune</Link><p>해석은 상징적 리딩입니다.</p><Icon name="star" /></footer>
+        <footer className="site-footer container"><Link href="/" className="footer-brand">Astune</Link><p><a href="https://github.com/Ryu-GY" target="_blank" rel="noopener noreferrer" className="footer-link">github.com/Ryu-GY</a></p><Icon name="star" /></footer>
       </body>
     </html>
   );
