@@ -50,14 +50,13 @@ export function ReadingCard({ data: initialData, accountSaved = false }: { data:
     <header className="result-heading">
       {constellation ? <figure className={styles.illustration}>
         <Image src={constellation.illustrationSrc} alt={`${constellationName}를 상징하는 일러스트`} width={1024} height={1024} sizes="(max-width: 700px) 80vw, 360px" />
-        <figcaption>별자리 상징 일러스트</figcaption>
       </figure> : <div className="result-seal"><Icon name="star" /></div>}
       <span className="eyebrow">{data.input.birthTimeUnknown ? "시간 모름 · 낮 12시 기준 참고 별" : data.input.name ? data.input.name + "님의 별" : "YOUR OWN STAR"}</span>
       <h2>{data.zenithStar.name}</h2>
       <div className={styles.constellation}>
         <span>이 별이 속한 별자리</span>
         <strong>{constellationName}</strong>
-        {constellation ? <small>{constellation.nameEn} · {data.zenithStar.constellationCode}</small> : null}
+        {constellation ? <small>{constellation.nameEn}</small> : null}
       </div>
       <p>하늘에서의 고도 {data.zenithStar.altitudeDeg.toFixed(2)}°</p>
       <div className="keyword-list">{data.reading.keywords.map(keyword => <span key={keyword}>{keyword}</span>)}</div>

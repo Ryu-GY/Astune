@@ -30,3 +30,8 @@
 .nav a { color: var(--accent); }
 .back { font-size: 13px; color: var(--accent); }
 @media (max-width: 600px) { .actions { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .hero img { width: 150px; height: 150px; } }
+
+@media (max-width: 640px) {
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .chips button { padding-inline: 6px; }
+}

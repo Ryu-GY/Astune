@@ -18,7 +18,7 @@
 .submit { justify-self: center; min-width: 260px; }
 .result { display: grid; gap: 24px; padding: 32px; border: 1px solid var(--border); border-radius: 8px; background: var(--paper); scroll-margin-top: 20px; }
 .stars { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.star { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.star { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; }
 .star img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
 .seal { display: grid; place-items: center; width: 140px; height: 140px; border-radius: 50%; border: 1px solid var(--border); color: var(--gold); }
 .who { font-size: 13px; color: var(--muted); }
