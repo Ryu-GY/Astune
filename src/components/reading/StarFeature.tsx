@@ -8,7 +8,6 @@ export function StarFeature() {
       <Image src="/images/celestial-atlas.png" alt="금빛 별이 빛나는 고전적인 마차부자리 삽화" width={1024} height={1024} sizes="(max-width: 700px) 260px, (max-width: 1100px) 38vw, 420px" loading="eager" />
       <Icon name="star" className="orbit-star" />
     </div>
-    <div className="star-caption"><p className="eyebrow">YOUR BIRTH STAR</p><h2 id="example-star-title">Capella</h2><p className="star-korean"><span />카펠라 <i>·</i> 마차부자리<span /></p><div className="keyword-list"><span>균형</span><span>직관</span></div><p className="star-footnote">그날, 당신의 하늘 가장 높은 곳에서.</p></div>
-    <span className="margin-note" aria-hidden="true">DIFFERENT PEOPLE<br />SAME STARS</span>
+    <div className="star-caption"><p className="eyebrow">예를 들면</p><h2 id="example-star-title">Capella</h2><p className="star-korean"><span />카펠라 <i>·</i> 마차부자리<span /></p><div className="keyword-list"><span>균형</span><span>직관</span></div><p className="star-footnote">태어난 날, 머리 위 가장 높은 곳에 있던 별</p></div>
   </aside>;
 }

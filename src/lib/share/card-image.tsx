@@ -24,7 +24,7 @@ export async function loadIllustration(code: string | undefined) {
 export function cardWords(card: ShareCard | null) {
   return {
     starName: card?.starName ?? "Astune",
-    eyebrow: card ? (card.timeUnknown ? "낮 12시 기준 참고 별" : "태어난 순간, 머리 위에 있던 나의 별") : "당신의 별을 만나다",
+    eyebrow: card ? (card.timeUnknown ? "낮 12시 기준 참고 별" : "태어난 순간, 머리 위에 있던 나의 별") : "태어난 순간 머리 위에 있던 별",
     footer: "나의 별 찾기 · Astune",
   };
 }

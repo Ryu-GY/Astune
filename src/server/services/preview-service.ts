@@ -55,7 +55,7 @@ export async function previewReading(input: unknown, dependencies: {
       ...astro.metrics
     },
     reading: {
-      title: (parsed.name || "당신") + "의 " + astro.selectedStar.displayName + (parsed.birthTimeUnknown ? " 참고 리딩" : " 리딩"),
+      title: (parsed.name || "나") + "의 " + astro.selectedStar.displayName + (parsed.birthTimeUnknown ? " 참고 리딩" : " 리딩"),
       summary: interpretation.summary, keywords: [astro.selectedConstellation.nameKo, astro.selectedStar.displayName],
       love: section("love"), career: section("career"), money: section("money")
     },

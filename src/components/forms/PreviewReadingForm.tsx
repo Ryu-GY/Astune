@@ -106,8 +106,8 @@ export function PreviewReadingForm({ birthProfileId }: { birthProfileId?: string
   return <div className="reading-workspace">
     <div className="reading-start">
       <div className="intro">
-        <div className="intro-kicker"><span>A SMALL STAR<br />A BRIGHTER YOU</span><span className="fine-rule" /><Icon name="star" /></div>
-        <h1>태어난 순간,<br /><span>당신의 별을 만나다.</span></h1>
+        
+        <h1>태어난 순간,<br /><span>나의 별을 만나다.</span></h1>
         <p>출생 시각과 장소로 찾는 나의 대표 별</p>
       </div>
       <form className="birth-form" onSubmit={submit} aria-label="출생 정보 입력" aria-busy={loading}>
@@ -130,7 +130,6 @@ export function PreviewReadingForm({ birthProfileId }: { birthProfileId?: string
         </fieldset>
         <div className="form-feedback" aria-live="polite">{loading ? <p className="help">{slowLoading ? SLOW_SERVER_NOTICE : "잠시만 기다려 주세요."}</p> : null}{error ? <p className="error" role="alert">{error}</p> : null}</div>
         <p className="form-note">태어난 곳의 현지 시각을 입력해 주세요.</p>
-        <div className="form-signature" aria-hidden="true"><span>SAME SKY, A BRIGHTER YOU</span><span className="fine-rule" /></div>
       </form>
     </div>
     <div className="reading-display" ref={resultRef} tabIndex={-1} aria-label={result ? "나의 별 리딩 결과" : "별 리딩 예시"}>

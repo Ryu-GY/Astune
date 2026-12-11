@@ -12,9 +12,8 @@ export default function StarsPage() {
   const stars = starEntries();
   return <div className={styles.page}>
     <header className={styles.heading}>
-      <p className="eyebrow">THE BOOK OF STARS</p>
       <h1>별 도감</h1>
-      <p>당신의 별이 될 수 있는 {stars.length}개의 별. 친구의 별, 좋아하는 별의 이야기도 둘러보세요.</p>
+      <p>Astune이 읽는 별 {stars.length}개를 모았어요. 내 별 말고 친구의 별이나 좋아하는 별도 찾아볼 수 있어요.</p>
     </header>
     <StarIndex stars={stars} />
   </div>;

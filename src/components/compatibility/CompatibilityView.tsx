@@ -101,7 +101,6 @@ export function CompatibilityView() {
   const shown = result ? result.results[relation] : null;
   return <div className={styles.page}>
     <header className={styles.intro}>
-      <span className="eyebrow">STAR COMPATIBILITY</span>
       <h1>두 사람의 별,<br /><span>그 사이의 이야기</span></h1>
       <p>각자 태어난 순간 머리 위에 있던 별과, 전통 점성술의 행성 우호 관계로 보는 궁합이에요.</p>
     </header>

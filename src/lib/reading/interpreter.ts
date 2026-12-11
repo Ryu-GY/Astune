@@ -14,7 +14,7 @@ export function buildReading(star: ZenithStar, displayName?: string): ReadingBod
   const content = (type: string) => result.sections.find(section => section.type === type)!.content;
 
   return {
-    title: `${displayName || "당신"}의 ${star.name} 리딩`,
+    title: `${displayName || "나"}의 ${star.name} 리딩`,
     summary: result.summary,
     keywords: DEFAULT_INTERPRETATION_RULES.find(rule => rule.starId === star.hipId)?.keywords || [],
     love: content("love"), career: content("career"), money: content("money"),

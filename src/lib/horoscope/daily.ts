@@ -41,7 +41,7 @@ export function createDailyHoroscope(input: unknown, now: Date = new Date()): Da
   const constellation = constellationNames(star.constellationCode);
 
   const opening = `오늘은 ${ruler.weekday}, ${ruler.name}의 날이에요. ${ruler.name}은 ${withObject(ruler.domain)} 맡아요.`;
-  const bondLine = !main ? `당신의 별 ${star.name}에는 옛 기록에 남은 행성의 성질이 없어요. 오늘의 기운에 크게 휘둘리지 않고 담담하게 지나가는 날이에요.`
+  const bondLine = !main ? `나의 별 ${star.name}에는 옛 기록에 남은 행성의 성질이 없어요. 오늘의 기운에 크게 휘둘리지 않고 담담하게 지나가는 날이에요.`
     : bond === "kin" ? `${star.name}도 ${ruler.name}의 별이라, 타고난 기운이 가장 편하게 드러나는 날이에요.`
     : bond === "friend" ? `${star.name}의 ${PLANET_KO[main]}과 오늘의 ${ruler.name}은 서로 돕는 사이예요. 순풍을 탄 것처럼 일이 잘 풀리는 날이에요.`
     : `${star.name}의 ${PLANET_KO[main]}과 오늘의 ${ruler.name}은 서로 맞서는 사이라 평소보다 부딪히기 쉬워요. 속도를 조금 늦추는 게 오히려 힘이 됩니다.`;

@@ -51,7 +51,7 @@ export function ReadingCard({ data: initialData, accountSaved = false }: { data:
       {constellation ? <figure className={styles.illustration}>
         <Image src={constellation.illustrationSrc} alt={`${constellationName}를 상징하는 일러스트`} width={1024} height={1024} sizes="(max-width: 700px) 80vw, 360px" />
       </figure> : <div className="result-seal"><Icon name="star" /></div>}
-      <span className="eyebrow">{data.input.birthTimeUnknown ? "시간 모름 · 낮 12시 기준 참고 별" : data.input.name ? data.input.name + "님의 별" : "YOUR OWN STAR"}</span>
+      <span className="eyebrow">{data.input.birthTimeUnknown ? "시간 모름 · 낮 12시 기준 참고 별" : data.input.name ? data.input.name + "님의 별" : "나의 별"}</span>
       <h2>{data.zenithStar.name}</h2>
       <div className={styles.constellation}>
         <span>이 별이 속한 별자리</span>
@@ -62,7 +62,7 @@ export function ReadingCard({ data: initialData, accountSaved = false }: { data:
       <div className="keyword-list">{data.reading.keywords.map(keyword => <span key={keyword}>{keyword}</span>)}</div>
     </header>
     <p className="result-summary">{data.reading.summary}</p>
-    <section className="reading-overview" aria-label="총평 상세"><h3>당신의 별이 들려주는 이야기</h3>{overviewParagraphs(data.interpretation.sections.find(section => section.type === "overview")?.content ?? "", data.reading.summary).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</section>
+    <section className="reading-overview" aria-label="총평 상세"><h3>이 별이 들려주는 이야기</h3>{overviewParagraphs(data.interpretation.sections.find(section => section.type === "overview")?.content ?? "", data.reading.summary).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</section>
     <div className="reading-accordion">
       {categories.map(category => <details className="reading-section" key={category.type} open={category.type === "personality"}><summary><Icon name={category.icon} /><strong>{category.title}</strong></summary>{(data.interpretation.sections.find(section => section.type === category.type)?.content || (category.type !== "personality" ? data.reading[category.type] : "")).split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</details>)}
     </div>
